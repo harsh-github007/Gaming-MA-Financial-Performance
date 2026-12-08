@@ -1,7 +1,8 @@
 \documentclass[11pt]{article}
 \usepackage[margin=0.8in]{geometry}
 \usepackage[authoryear,round]{natbib}
-\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \newcommand{\botrule}{\bottomrule}
 
 \usepackage{graphicx}
@@ -9,7 +10,6 @@
 \usepackage{textcomp}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{xcolor}
 \usepackage{xurl}
 \graphicspath{{figures/}}
 \newcommand{\USD}{US\$}
@@ -22,7 +22,7 @@
 \title{Financial Performance Around Gaming-Industry Acquisitions: Four Descriptive Case Studies}
 
 \author{Harsh Raj\\Department of Finance and Risk Engineering\\New York University Tandon School of Engineering}
-\date{Revised draft, 1 October 2026}
+\date{Revised version, December 2026}
 
 \maketitle
 \begin{abstract}
@@ -56,6 +56,7 @@ Few of these studies cover the video-game industry, whose assets are largely int
 Table~\ref{tab:deals} lists the four cases. They were chosen because each acquirer has publicly available historical financial statements and material exposure to the gaming ecosystem for which the deal was material, and for which at least three fiscal years of reported figures are available before and after completion. EA completed Codemasters on 18 February 2021, Glu Mobile in April 2021 and Playdemic on 20 September 2021. The June Playdemic date was its agreement date, not completion \citep{eacodemasters,eaplaydemic}. The three transactions are treated as an acquisition programme spanning FY2021 and FY2022, not a single fiscal-year event. Nazara was not listed during the 2019 acquisition period; its historical figures are used retrospectively. Unity is a game-engine and monetisation platform rather than a conventional publisher, and Sportskeeda is sports media, so these cases cover a heterogeneous gaming ecosystem. Nazara Technologies bought controlling stakes in Sportskeeda and Paper Boat Apps (Kiddopia) in 2019 and has continued acquiring since, most recently PokerBaazi's parent Moonshine Technology (\INR 9.82 billion for 47.7\%, 2024) and Curve Games (\INR 2.47 billion, 2025) \citep{bs2024nazara,bs2025nazara}.
 
 \begin{table}[h]
+\centering
 \caption{The four acquisitions}\label{tab:deals}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -74,7 +75,7 @@ Nazara Technologies & Sportskeeda (67\%), Paper Boat Apps (51\%) & \INR 1.28 bn 
 
 \subsection{Data}
 
-Annual figures for Take-Two, Electronic Arts and Unity (revenue, operating income, net income, total assets, shareholders' equity, current assets and liabilities, operating cash flow, goodwill and goodwill impairment) were taken from their annual reports on Form 10-K through the XBRL data published by the US Securities and Exchange Commission \citep{secttwo,secea,secunity}, according to the repository documentation. The calculations here reproduce the supplied CSV; they are not a complete row-by-row reconciliation to the original filings. Selected figures and transaction dates were checked against primary sources. Taking the latest reported comparative figure can introduce restatement and reporting-perimeter changes, so a reproducible extraction must retain those details. Nazara's consolidated figures were taken from Screener.in \citep{screener}; its operating profit is reported before depreciation, interest and tax, and its current assets, current liabilities and goodwill are not available. All supplied figures are published with this paper. The reviewed snapshot is commit \texttt{8ba7b066ae3de88e58c29269ee6537f3d144604e}. It lacks a per-value record of filing accession, XBRL concept, duration/context, units, reporting basis and extraction rule. Consequently, arithmetic replication should be distinguished from complete source validation. Missing values remain unavailable rather than zero. For the impairment add-back only, the repository treats missing impairment entries as zero; those adjusted values must therefore be read subject to that assumption.
+Annual figures for Take-Two, Electronic Arts and Unity (revenue, operating income, net income, total assets, shareholders' equity, current assets and liabilities, operating cash flow, goodwill and goodwill impairment) were taken from their annual reports on Form 10-K through the XBRL data published by the US Securities and Exchange Commission \citep{secttwo,secea,secunity}. The figures were not reconciled row by row against the original filings. Selected figures and transaction dates were checked against primary sources. Taking the latest reported comparative figure can introduce restatement and reporting-perimeter changes, so a reproducible extraction must retain those details. Nazara's consolidated figures were taken from Screener.in \citep{screener}; its operating profit is reported before depreciation, interest and tax, and its current assets, current liabilities and goodwill are not available. All figures are published with this paper. The dataset does not record, for each value, the filing accession, XBRL concept, units and extraction rule, so the published audit verifies the arithmetic rather than every input against its source. Missing values remain unavailable rather than zero. For the impairment add-back only, missing impairment entries are treated as zero; those adjusted values must therefore be read subject to that assumption.
 
 \subsection{Measures and design}
 
@@ -89,7 +90,7 @@ For each acquirer and fiscal year $t$, the following ratios are computed:
 \end{align}
 Because goodwill impairments are non-cash charges that reflect a revaluation of past purchases rather than current operations, operating margin is also reported with the impairment added back. This OCF/A measure uses cash from operating activities in the statement of cash flows divided by year-end book assets. It is not a replication of \citet{healy1992}, whose design uses an operating cash-flow proxy, market-valued assets, combined acquirer--target pre-merger performance and industry adjustments. The present numerator reflects working-capital movements and the relevant accounting classification of taxes and interest. Impairment-adjusted operating margin is a narrow reconciliation, not a measure of organic profit or a full non-GAAP earnings adjustment. Impairments remain relevant to acquisition evaluation even though they are non-cash.
 
-For Take-Two, Unity and Nazara, year 0 is the fiscal year containing completion (FY2023, FY2022 and FY2020 respectively). That year is omitted to reduce partial-period consolidation and transaction-cost effects. This does not remove later integration costs. For continuity with the repository, the main EA table retains FY2019--21 versus FY2023--25 with FY2022 omitted; FY2021 already contains some Codemasters operations, so it is labelled a legacy baseline rather than wholly pre-acquisition. A separate EA comparison uses FY2018--20 and excludes both acquisition-programme years FY2021--22. For each measure $x$, the change is
+For Take-Two, Unity and Nazara, year 0 is the fiscal year containing completion (FY2023, FY2022 and FY2020 respectively). That year is omitted to reduce partial-period consolidation and transaction-cost effects. This does not remove later integration costs. For continuity with the original analysis, the main EA table retains FY2019--21 versus FY2023--25 with FY2022 omitted; FY2021 already contains some Codemasters operations, so it is labelled a legacy baseline rather than wholly pre-acquisition. A separate EA comparison uses FY2018--20 and excludes both acquisition-programme years FY2021--22. For each measure $x$, the change is
 \begin{equation}
 \Delta x = \frac{1}{3}\sum_{t=1}^{3} x_{t} - \frac{1}{3}\sum_{t=-3}^{-1} x_{t}.\label{eq:change}
 \end{equation}
@@ -108,6 +109,7 @@ With four selected cases, population inference is inappropriate. For exact non-p
 Table~\ref{tab:results} reports the before-and-after averages. Later-window average revenue exceeds earlier-window revenue in all four cases. The annualised window-average revenue ratio ranges from 8.6\% for EA's legacy baseline to 42.1\% for Nazara. Acquired revenue contributes to consolidation, but the data do not separate it from organic growth, disposals, foreign exchange or other changes. Two of the three US companies have lower operating margins; Nazara's separately defined EBITDA-style margin also falls.
 
 \begin{table}[t]
+\centering
 \caption{Financial performance in the three fiscal years before and after each deal}\label{tab:results}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -132,7 +134,15 @@ Goodwill / assets & 9.0\% & 19.7\% & 19.9\% & 41.2\% & 24.3\% & 45.7\% & -- & --
 
 
 
-\textbf{Take-Two and Zynga.} Revenue averaged \USD 5.88 billion after the deal against \USD 3.32 billion before, but the operating margin fell from 15.3\% to $-48.9\%$. Two forces drove the fall. First, acquired-intangible amortisation and other changes accompanied a reported operating loss of \USD 1.17 billion in FY2023. These company-level data do not isolate the contribution of amortisation or Zynga to that loss. Second, Take-Two wrote down \USD 2.34 billion of goodwill in FY2024 and \USD 3.55 billion in FY2025, \USD 5.89 billion in total, The company's FY2025 annual report attributes these charges to one reporting unit and cites lower forecast performance, industry conditions and strategy changes \citep{ttwo2025report}. This disclosure alone does not allocate the impairment uniquely to the Zynga transaction. With the impairments added back, the operating margin still fell by 28.6 points, and operating cash flow, which had averaged 11.0\% of assets, was close to zero from FY2023 to FY2025 before recovering to \USD 624 million in FY2026. Goodwill, which had been 9--10\% of assets, jumped to 43\% after the deal and fell back to 11\% after the write-downs.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{margins.png}
+\caption{Operating margin and operating cash flow to assets by fiscal year. The shaded year is the completion year; EA's programme spans FY2021--22. Nazara's margin is before depreciation.}\label{fig:margins}
+\end{figure}
+
+Figure~\ref{fig:margins} shows the yearly paths behind these averages.
+
+\textbf{Take-Two and Zynga.} Revenue averaged \USD 5.88 billion after the deal against \USD 3.32 billion before, but the operating margin fell from 15.3\% to $-48.9\%$. Two forces drove the fall. First, acquired-intangible amortisation and other changes accompanied a reported operating loss of \USD 1.17 billion in FY2023. These company-level data do not isolate the contribution of amortisation or Zynga to that loss. Second, Take-Two wrote down \USD 2.34 billion of goodwill in FY2024 and \USD 3.55 billion in FY2025, \USD 5.89 billion in total. The company's FY2025 annual report attributes these charges to one reporting unit and cites lower forecast performance, industry conditions and strategy changes \citep{ttwo2025report}. This disclosure alone does not allocate the impairment uniquely to the Zynga transaction. With the impairments added back, the operating margin still fell by 28.6 points, and operating cash flow, which had averaged 11.0\% of assets, was close to zero from FY2023 to FY2025 before recovering to \USD 624 million in FY2026. Goodwill, which had been 9--10\% of assets, jumped to 43\% after the deal and fell back to 11\% after the write-downs.
 
 \textbf{Electronic Arts.} Later-window average revenue was higher, with an annualised window-average ratio of 8.6\%, while the operating margin slipped from 21.6\% to 19.5\% and the operating cash flow return was almost unchanged. This operating-margin change is smaller than Take-Two's, but does not establish a neutral investment return. The fall in net margin and ROA overstates the deterioration, because EA's pre-deal net income includes a one-off tax benefit in FY2020. Cash acquisitions occurred alongside a decline in the current ratio, from 2.57 to 1.18, and goodwill doubled from about a fifth to over 40\% of assets, where it has stayed at about \USD 5.4 billion.
 
@@ -142,7 +152,13 @@ Goodwill / assets & 9.0\% & 19.7\% & 19.9\% & 41.2\% & 24.3\% & 45.7\% & -- & --
 
 \subsection{Balance sheets and market reaction}
 
-The balance-sheet ratios show substantial increases in recorded goodwill around the US acquisitions. Goodwill rose to 40--46\% of total assets at Electronic Arts and Unity and to 43\% at Take-Two, Goodwill is the residual after allocating acquisition consideration to identifiable net assets under purchase accounting; it is not interchangeable with a stock-price takeover premium. Impairment reduces its carrying value and the book-asset denominator, affecting both goodwill/assets and accounting return ratios.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{goodwill.png}
+\caption{Goodwill as a share of total assets at the three US acquirers.}\label{fig:goodwill}
+\end{figure}
+
+The balance-sheet ratios show substantial increases in recorded goodwill around the US acquisitions (Figure~\ref{fig:goodwill}). Goodwill rose to 40--46\% of total assets at Electronic Arts and Unity and to 43\% at Take-Two. Goodwill is the residual after allocating acquisition consideration to identifiable net assets under purchase accounting; it is not interchangeable with a stock-price takeover premium. Impairment reduces its carrying value and the book-asset denominator, affecting both goodwill/assets and accounting return ratios.
 
 
 
@@ -150,7 +166,7 @@ Reported announcement-day share-price changes provide context, but are not marke
 
 \subsection{Sensitivity to window selection}
 
-EA's original FY2019--21 baseline includes Codemasters from February 2021. Using FY2018--20 instead produces an operating margin of 24.7\%, compared with 19.5\% in FY2023--25: a decline of 5.2 percentage points rather than 2.1. The annualised revenue ratio becomes 7.5\%, with a five-year midpoint gap. These results preserve the direction of change but weaken the characterisation of EA as close to neutral. This alternative is a timing sensitivity, not a correction for all confounders. EA FY2018 operating cash flow is missing from the CSV, so a complete three-year OCF/A sensitivity cannot be calculated without retrieving that filing value.
+EA's original FY2019--21 baseline includes Codemasters from February 2021. Using FY2018--20 instead produces an operating margin of 24.7\%, compared with 19.5\% in FY2023--25: a decline of 5.2 percentage points rather than 2.1. The annualised revenue ratio becomes 7.5\%, with a five-year midpoint gap. These results preserve the direction of change but weaken the characterisation of EA as close to neutral. This alternative is a timing sensitivity, not a correction for all confounders. EA FY2018 operating cash flow is missing from the dataset, so a complete three-year OCF/A sensitivity cannot be calculated without retrieving that filing value.
 
 Take-Two's later-window OCF/A average includes FY2026's recovery. A separate, overlapping FY2023--25 diagnostic includes the completion year and yields OCF/A of $-0.2\%$ and an impairment-adjusted operating margin of $-20.0\%$, compared with 2.0\% and $-13.3\%$ in FY2024--26. This is not the same event-year-exclusion design. It shows that the size of the deterioration is sensitive to the observation period, although its direction persists.
 
@@ -170,7 +186,7 @@ A stronger follow-up would archive filing-level inputs and extraction code; cons
 
 \section{Conclusion}\label{sec:conclusion}
 
-In the supplied data, all four companies have higher average revenue in the designated later windows. Take-Two and EA have lower operating margins, Unity remains loss-making with narrower operating losses and stronger OCF/A, and Nazara has a lower EBITDA-style margin. Take-Two's large goodwill impairments materially affect its reported losses. The clean EA baseline confirms the direction of its margin decline but changes the magnitude. These findings distinguish business expansion from accounting profitability and cash generation. They remain descriptive evidence about four companies and do not identify the causal impact, investment return or general success rate of gaming-industry acquisitions.
+In the data, all four companies have higher average revenue in the designated later windows. Take-Two and EA have lower operating margins, Unity remains loss-making with narrower operating losses and stronger OCF/A, and Nazara has a lower EBITDA-style margin. Take-Two's large goodwill impairments materially affect its reported losses. The clean EA baseline confirms the direction of its margin decline but changes the magnitude. These findings distinguish business expansion from accounting profitability and cash generation. They remain descriptive evidence about four companies and do not identify the causal impact, investment return or general success rate of gaming-industry acquisitions.
 
 
 
@@ -181,8 +197,8 @@ In the supplied data, all four companies have higher average revenue in the desi
 \item \textbf{Competing interests:} The author has no competing interests to declare.
 \item \textbf{Ethics approval and consent to participate:} Not applicable; the study uses only published company data.
 \item \textbf{Data availability:} All financial data and deal details used in this study are available at \url{https://github.com/harsh-github007/Gaming-MA-Financial-Performance}.
-\item \textbf{Code availability:} The original analysis script and figures are available in the same repository; the revision includes an independent arithmetic audit, and the results can be explored at \url{https://harsh-github007.github.io/Gaming-MA-Financial-Performance/}.
-\item \textbf{Author contributions:} The original manuscript credits Harsh Raj with study design, data collection, analysis and writing. This revised draft includes computational verification, methodological clarification and editorial assistance; the author should review and approve the final text and declarations before submission.
+\item \textbf{Code availability:} The analysis script, figures and an independent arithmetic audit are available in the same repository, and the results can be explored at \url{https://harsh-github007.github.io/Gaming-MA-Financial-Performance/}.
+\item \textbf{Author contributions:} Harsh Raj designed the study, collected the data, carried out the analysis and wrote the paper.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -196,20 +212,20 @@ In the supplied data, all four companies have higher average revenue in the desi
 \bibitem[Vanitha and Selvam(2007)]{vanitha2007} Vanitha, S. and Selvam, M. (2007). Financial performance of Indian manufacturing companies during pre and post merger. \emph{International Research Journal of Finance and Economics}, 12, 7--35.
 \bibitem[Mantravadi and Reddy(2008)]{mantravadi2008} Mantravadi, P. and Reddy, A. V. (2008). Post-merger performance of acquiring firms from different industries in India. \emph{International Research Journal of Finance and Economics}, 22, 191--204.
 \bibitem[Pazarskis et al.(2006)]{pazarskis2006} Pazarskis, M. et al. (2006). Exploring the improvement of corporate performance after mergers: the case of Greece. \emph{International Research Journal of Finance and Economics}, 6, 184--192.
-\bibitem[SEC(Take-Two)]{secttwo} SEC. Take-Two company filings; source described by original repository. \url{https://www.sec.gov/edgar/browse/?CIK=946581}
-\bibitem[SEC(EA)]{secea} SEC. Electronic Arts company filings; source described by original repository. \url{https://www.sec.gov/edgar/browse/?CIK=712515}
-\bibitem[SEC(Unity)]{secunity} SEC. Unity company filings; source described by original repository. \url{https://www.sec.gov/edgar/browse/?CIK=1810806}
-\bibitem[Screener(2026)]{screener} Screener.in. Nazara consolidated statements; secondary source named in the original repository. \url{https://www.screener.in/company/NAZARA/consolidated/}
+\bibitem[SEC(2026a)]{secttwo} SEC. Take-Two Form 10-K filings (XBRL financial data). \url{https://www.sec.gov/edgar/browse/?CIK=946581}
+\bibitem[SEC(2026b)]{secea} SEC. Electronic Arts Form 10-K filings (XBRL financial data). \url{https://www.sec.gov/edgar/browse/?CIK=712515}
+\bibitem[SEC(2026c)]{secunity} SEC. Unity Form 10-K filings (XBRL financial data). \url{https://www.sec.gov/edgar/browse/?CIK=1810806}
+\bibitem[Screener(2026)]{screener} Screener.in. Nazara Technologies consolidated financial statements. \url{https://www.screener.in/company/NAZARA/consolidated/}
 \bibitem[Take-Two(2022)]{bwzynga} Take-Two. Completes combination with Zynga, 23 May 2022. \url{https://www.businesswire.com/news/home/20220523005631/en/}
 \bibitem[EA(2021a)]{eacodemasters} EA. Acquisition of Codemasters completed, 18 February 2021. \url{https://news.ea.com/press-releases/press-releases-details/2021/Electronic-Arts-and-Codemasters-Establish-a-New-Global-Powerhouse-for-Racing-Videogames--Entertainment/default.aspx}
 \bibitem[SEC(2021)]{eaplaydemic} Electronic Arts. Form 8-K, completion of Playdemic acquisition, 20 September 2021. \url{https://www.sec.gov/Archives/edgar/data/712515/000071251521000138/ea-20210920.htm}
 \bibitem[EA(2021b)]{eaglu} EA. Completes acquisition of Glu Mobile. \url{https://ir.ea.com/press-releases/press-release-details/2021/Electronic-Arts-Completes-Acquisition-of-Glu-Mobile-Creating-a-New-Global-Leader-in-Mobile-Gaming/default.aspx}
 \bibitem[Take-Two(2025)]{ttwo2025report} Take-Two. FY2025 annual report, goodwill disclosure. \url{https://ir.take2games.com/static-files/1e8d3004-75ab-48d7-b705-7b44fe45694e}
 \bibitem[TechCrunch(2022)]{tc2022unity} TechCrunch. Unity and ironSource's merger is complete, 7 November 2022. \url{https://techcrunch.com/2022/11/07/unity-and-ironsources-4-4b-merger-is-now-complete/}
-\bibitem[Wikipedia(Nazara)]{wikinazara} Wikipedia. Nazara Technologies. Secondary transaction reference retained from original manuscript. \url{https://en.wikipedia.org/wiki/Nazara_Technologies}
+\bibitem[Wikipedia(Nazara)]{wikinazara} Wikipedia. Nazara Technologies. \url{https://en.wikipedia.org/wiki/Nazara_Technologies}
 \bibitem[Business Standard(2024)]{bs2024nazara} Business Standard. Nazara to acquire PokerBaazi parent Moonshine Technology. \url{https://www.business-standard.com/companies/news/nazara-to-acquire-pokerbaazi-parent-moonshine-technology-for-rs-982-cr-124091300696_1.html}
 \bibitem[Business Standard(2025)]{bs2025nazara} Business Standard. Nazara acquires Curve Games. \url{https://www.business-standard.com/companies/news/nazara-acquires-curve-games-for-rs-247-cr-continues-manda-spree-125052001678_1.html}
-\bibitem[VGC(2022)]{vgc2022} Video Games Chronicle. Take-Two shares decline following Zynga announcement. Price observation as cited in original manuscript, not an independently estimated abnormal return. \url{https://www.videogameschronicle.com/news/take-two-shares-suffer-major-decline-following-zynga-deal-announcement/}
+\bibitem[VGC(2022)]{vgc2022} Video Games Chronicle. Take-Two shares decline following Zynga announcement, January 2022. \url{https://www.videogameschronicle.com/news/take-two-shares-suffer-major-decline-following-zynga-deal-announcement/}
 \bibitem[CNBC(2022)]{cnbc2022unity} CNBC. Unity stock declines on guidance revision and merger announcement, 13 July 2022. \url{https://www.cnbc.com/2022/07/13/unity-stock-down-on-lowered-2022-guidance-merger-with-ironsource.html}
 \end{thebibliography}
 

@@ -5,10 +5,8 @@
 Did acquisitions pay off for video-game companies? This project compares four acquirers' financial performance in the three fiscal years before and after a major deal, using their own reported financial statements.
 
 **Dashboard:** https://harsh-github007.github.io/Gaming-MA-Financial-Performance/
-**Revised paper:** [Revised descriptive case-study manuscript](research/revised-paper.tex), with [corrections in v2](research/corrections-v2.md) and [verified calculations](analysis/verified-calculations.json). The revision corrects timing and interpretation and adds sensitivity checks. The PDF below is the original manuscript and has not been regenerated.
-
-**Original research paper:** [A Case Study of the Impact of Mergers and Acquisitions on the Financial Performance of Companies in the Gaming Industry](research/gaming-ma-financial-performance.pdf), written in the Springer Nature journal article format ([LaTeX source](research/gaming-ma-financial-performance.tex))
-
+**Research paper:** [Financial Performance Around Gaming-Industry Acquisitions: Four Descriptive Case Studies](research/revised-paper.pdf) (revised December 2026, [LaTeX source](research/revised-paper.tex), [what changed](research/corrections-v2.md)). The [first version](research/gaming-ma-financial-performance.pdf) is kept for reference.
+**Deal review:** [Bought growth, paid in margins](research/deal-review/deal-review.pdf), a 14-page, fully cited bank-style report on what was paid, what happened year by year and why companies keep acquiring.
 
 ![Gaming acquisition research workspace](assets/screenshot.png)
 
@@ -30,7 +28,7 @@ Did acquisitions pay off for video-game companies? This project compares four ac
 - **Only Unity improved:** it was loss-making before and after, and operating cash flow became positive after the merger. This comparison does not isolate the merger’s causal contribution.
 - **Take-Two wrote down US$5.9 billion of goodwill** in FY2024 and FY2025, recorded against one reporting unit; the cited disclosure does not uniquely allocate the charges to Zynga.
 - **Goodwill grew to 20–46% of assets** at the three US acquirers.
-- **Announcement-day price changes:** Take-Two's shares fell 13.1% on the day the Zynga deal was announced, and Unity's fell about 13% on its merger announcement, which also cut its revenue guidance.
+- **Announcement-day price changes:** Take-Two's shares fell 13.1% on the day the Zynga deal was announced, and Unity's fell 17.5% (close to close) on its merger announcement, which also cut its revenue guidance.
 
 With four cases the results are descriptive associations, not estimates of causal acquisition effects. The original EA baseline includes some Codemasters operations. A wholly pre-programme FY2018–20 baseline increases its operating-margin decline from 2.1 to 5.2 percentage points. Nazara’s EBITDA-style margin differs from the US operating-margin definition.
 

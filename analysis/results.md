@@ -20,7 +20,7 @@ Completed 2022-05-23; before = FY2020-2022, after = FY2024-2026.
 
 ## Electronic Arts – Codemasters, Glu Mobile, Playdemic
 
-Completed 2021-06-23; before = FY2019-2021, after = FY2023-2025.
+Completed 2021-09-20; before = FY2019-2021, after = FY2023-2025.
 
 | Measure | Before | After | Change |
 | --- | ---: | ---: | ---: |

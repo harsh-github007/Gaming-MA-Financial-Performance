@@ -1,0 +1,540 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,top=26mm,bottom=22mm,left=18mm,right=18mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,super,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\usepackage{microtype}
+
+\newcommand{\rupee}{Rs\,}
+\definecolor{navy}{HTML}{0B2545}
+\definecolor{accent}{HTML}{1F5A96}
+\definecolor{orange}{HTML}{E07A1F}
+\definecolor{grey}{HTML}{5C677D}
+\definecolor{light}{HTML}{EEF2F6}
+\definecolor{red}{HTML}{B23A48}
+\definecolor{green}{HTML}{2A7F62}
+\definecolor{amber}{HTML}{C98A12}
+
+\graphicspath{{exhibits/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{leftmargin=12pt,itemsep=2pt,topsep=2pt,label={\color{accent}\rule[0.35ex]{4pt}{4pt}}}
+\renewcommand{\bibnumfmt}[1]{[#1]}
+\setlength{\bibsep}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\colorbox{navy}{\makebox[\dimexpr\textwidth-2\fboxsep][l]{\color{white}\small\textbf{DEAL REVIEW}\quad|\quad Interactive Entertainment M\&A\hfill 8 December 2026}}}
+\fancyfoot[L]{\color{grey}\scriptsize Harsh Raj \textperiodcentered{} Independent research \textperiodcentered{} Not investment advice. Every figure is cited to its source; see Sources.}
+\fancyfoot[R]{\color{grey}\scriptsize\thepage}
+
+\titleformat{\section}{\color{navy}\large\bfseries}{}{0pt}{}[{\color{accent}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\titleformat{\subsection}{\color{accent}\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+
+\newcommand{\verdict}[2]{\colorbox{#1}{\color{white}\scriptsize\bfseries\strut~#2~}}
+\newcommand{\exhibit}[1]{{\color{navy}\small\bfseries Exhibit #1}}
+\newcommand{\src}[1]{{\color{grey}\scriptsize Source: #1}}
+\newtcolorbox{snapshot}[1]{colback=light,colframe=light,arc=0pt,boxrule=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={\color{navy}\bfseries\small #1},coltitle=navy,colbacktitle=light,fonttitle=\bfseries,toptitle=2pt,bottomtitle=0pt}
+\newtcolorbox{keybox}{colback=white,colframe=accent,arc=0pt,boxrule=0.8pt,leftrule=3pt,left=8pt,right=6pt,top=4pt,bottom=4pt}
+
+\begin{document}
+
+%======================= COVER =======================
+{\color{accent}\small\bfseries VIDEO GAMES \textperiodcentered{} MERGERS \& ACQUISITIONS \textperiodcentered{} POST-DEAL REVIEW}\par\vspace{2pt}
+{\color{navy}\fontsize{22}{26}\selectfont\bfseries Bought growth, paid in margins}\par\vspace{3pt}
+{\color{grey}\large Four gaming acquisitions, four to seven years on: what was promised, what was paid, what the filings show, and where each deal stands in December 2026}\par
+\vspace{6pt}
+{\color{navy}\small\bfseries Harsh Raj}{\color{grey}\small\ \textperiodcentered{} Data and code: \href{https://github.com/harsh-github007/Gaming-MA-Financial-Performance}{github.com/harsh-github007/Gaming-MA-Financial-Performance}}
+\vspace{4pt}
+
+\begin{minipage}[t]{0.60\textwidth}\vspace{0pt}
+\section{Key takeaways}
+\begin{itemize}
+\item \textbf{Every acquirer got bigger.} Average revenue in the three years after each deal was higher than in the three years before at all four companies, by 8.6\% to 42.1\% a year.\cite{ttwo10k,ea10k,u10k,screener}
+\item \textbf{Three of four got less profitable.} Three-year average operating margin fell at Take-Two (15.3\% to \textminus48.9\%), EA (21.6\% to 19.5\%) and Nazara (23.1\% to 10.6\%); only Unity's improved, from \textminus37.1\% to \textminus35.2\%.\cite{ttwo10k,ea10k,u10k,screener}
+\item \textbf{Most of each price was goodwill.} Between 53\% and 80\% of every booked purchase price was recorded as goodwill, the part not tied to any identified asset.\cite{ttwo10k23,ea10k21,ea10k22,u10k22}
+\item \textbf{The biggest deal was largely written off.} Take-Two paid an enterprise value of US\$12.7bn for Zynga\cite{ttwoann} and wrote down US\$5.9bn of goodwill in FY2024--25.\cite{ttwo10k24,ttwo10k25}
+\item \textbf{Promises were missed.} Unity guided to a US\$1bn Adjusted EBITDA run rate by end-2024;\cite{uann} it reported US\$390m for 2024 and US\$409m for 2025.\cite{uq4,u10k25}
+\item \textbf{Shareholders trailed the market.} From the day before announcement to 27 November 2026, Take-Two shares returned 39.9\% and Unity's 26.5\%, against 56.0\% and 91.1\% for the S\&P 500.\cite{yahoo}
+\item \textbf{2026 twist.} EA, the steadiest acquirer, was itself taken private at US\$210 a share, an enterprise value of about US\$55bn.\cite{ealbo,ealbodone}
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}
+\vspace{6pt}
+\begin{snapshot}{Deals covered}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\textbf{Take-Two / Zynga} & US\$12.7bn EV\cite{ttwoann}\\
+\multicolumn{2}{@{}l}{Closed 23 May 2022\cite{ttwodone}\ \verdict{red}{WRITTEN DOWN}}\\[3pt]
+\textbf{EA / Codemasters, Glu, Playdemic} & US\$4.6bn\cite{ea10k21,ea10k22}\\
+\multicolumn{2}{@{}l}{Closed Feb--Sep 2021\cite{eacmdone,eagludone,eapd}\ \verdict{amber}{HELD UP, THEN SOLD}}\\[3pt]
+\textbf{Unity / ironSource} & US\$4.4bn\cite{uann}\\
+\multicolumn{2}{@{}l}{Closed 7 Nov 2022\cite{udone}\ \verdict{amber}{PROMISE MISSED}}\\[3pt]
+\textbf{Nazara / Sportskeeda, Kiddopia} & \rupee{}127.5cr\cite{wiki}\\
+\multicolumn{2}{@{}l}{Closed 2019\cite{wiki}\ \verdict{amber}{SCALE OVER MARGIN}}\\
+\end{tabularx}
+\end{snapshot}
+\vspace{2pt}
+{\color{grey}\scriptsize EV = enterprise value. EA total is the three purchase prices net of cash acquired, as booked. Nazara total: \rupee{}44cr for 67\% of Sportskeeda and \rupee{}83.5cr for 51\% of Paper Boat Apps (Kiddopia), as reported.}
+\end{minipage}
+
+\vspace{4pt}
+\exhibit{1}{\color{navy}\small: Operating margin, three-year average before and after each deal}\par
+\includegraphics[width=\textwidth]{margin-before-after.png}\par
+\src{company 10-K filings\cite{ttwo10k,ea10k,u10k}; Screener.in\cite{screener}; author's calculations. Before and after are the three fiscal years either side of completion, leaving out the completion year. *Nazara's margin is before depreciation and is not directly comparable with US operating margins.}
+
+%======================= SCORECARD =======================
+\newpage
+\section{Scorecard}
+\exhibit{2}{\color{navy}\small: Before and after, three-year averages}\par\vspace{2pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}X>{\raggedleft\arraybackslash}p{19mm}>{\raggedleft\arraybackslash}p{19mm}>{\raggedleft\arraybackslash}p{19mm}>{\raggedleft\arraybackslash}p{19mm}@{}}
+\toprule
+ & \textbf{Take-Two} & \textbf{EA} & \textbf{Unity} & \textbf{Nazara} \\
+\midrule
+Average revenue before & US\$3.32bn & US\$5.37bn & US\$0.81bn & \rupee{}177cr \\
+Average revenue after & US\$5.88bn & US\$7.48bn & US\$1.95bn & \rupee{}722cr \\
+Revenue, annualised change & +15.3\% & +8.6\% & +24.6\% & +42.1\% \\
+\rowcolor{light} Operating margin before & 15.3\% & 21.6\% & \textminus37.1\% & 23.1\% \\
+\rowcolor{light} Operating margin after & \textminus48.9\% & 19.5\% & \textminus35.2\% & 10.6\% \\
+\quad before goodwill impairment & \textminus13.3\% & 19.5\% & \textminus35.2\% & 10.6\% \\
+Operating cash flow / assets before & 11.0\% & 16.0\% & \textminus3.5\% & 8.6\% \\
+Operating cash flow / assets after & 2.0\% & 15.2\% & 4.7\% & 3.9\% \\
+Goodwill / assets before & 9.0\% & 19.9\% & 24.3\% & n/a \\
+Goodwill / assets after & 19.7\% & 41.2\% & 45.7\% & n/a \\
+Goodwill written down since closing & US\$5.9bn & none & none & n/a \\
+\midrule
+\textbf{Verdict} & \verdict{red}{WRITTEN DOWN} & \verdict{amber}{HELD UP} & \verdict{amber}{MISSED} & \verdict{amber}{DILUTED} \\
+\bottomrule
+\end{tabularx}\par
+\src{Take-Two, EA and Unity Form 10-K filings\cite{ttwo10k,ea10k,u10k}; Nazara consolidated statements via Screener.in\cite{screener}; author's calculations. Windows: Take-Two FY2020--22 vs FY2024--26; EA FY2019--21 vs FY2023--25; Unity FY2019--21 vs FY2023--25; Nazara FY2017--19 vs FY2021--23. EA's earlier window includes some Codemasters months; on a clean FY2018--20 baseline its operating margin falls from 24.7\% and its cash flow to assets from 17.7\%. Revenue change is the annualised ratio of window averages, not organic growth. Every input is traced to its filing in \texttt{data/sources.csv}.}
+\normalsize
+
+\section{What was paid}
+\exhibit{3}{\color{navy}\small: Deal terms, valuation and purchase accounting}\par\vspace{2pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}X>{\raggedleft\arraybackslash}p{20mm}>{\raggedleft\arraybackslash}p{17mm}>{\raggedleft\arraybackslash}p{17mm}>{\raggedleft\arraybackslash}p{17mm}>{\raggedleft\arraybackslash}p{19mm}@{}}
+\toprule
+ & \textbf{Zynga} & \textbf{Codemasters} & \textbf{Glu Mobile} & \textbf{Playdemic} & \textbf{ironSource} \\
+\midrule
+Buyer & Take-Two & EA & EA & EA & Unity \\
+Paid in & cash + stock & cash & cash & cash & stock \\
+Headline value (US\$m) & 12,700 EV\cite{ttwoann} & 1,200 EV\cite{eacm} & 2,100 EV\cite{eaglu} & 1,400\cite{eapdann} & \textasciitilde4,400\cite{uann} \\
+Target revenue, last full year (US\$m) & 2,800.5 (2021)\cite{zynga10k} & n/a & 540.5 (2020)\cite{glu10k} & n/a & 553.5 (2021)\cite{is20f} \\
+Headline value / revenue & 4.5$\times$ & n/a & 3.9$\times$ & n/a & 8.0$\times$ \\
+\rowcolor{light} Price as booked at closing (US\$m) & 9,521.8\cite{ttwo10k23} & 1,227\cite{ea10k21} & 2,002\cite{ea10k22} & 1,401\cite{ea10k22} & 2,915.6\cite{u10k22} \\
+\quad of which identified intangibles & 5,532.0 & 293 & 526 & 438 & 1,270.0 \\
+\quad of which goodwill & 5,994.4 & 984 & 1,506 & 1,031 & 1,543.1 \\
+Goodwill impaired to date & see note & none & none & none & none \\
+\bottomrule
+\end{tabularx}\par
+\src{merger announcements and press releases;\cite{ttwoann,eacm,eaglu,eapdann,uann} targets' own annual reports;\cite{zynga10k,glu10k,is20f} acquirers' purchase-price allocations in the first 10-K after closing\cite{ttwo10k23,ea10k21,ea10k22,u10k22} (EA's and Unity's net of cash acquired; Take-Two's before cash acquired of US\$864.9m and after assuming US\$1,653.1m of Zynga debt). Multiples are the author's calculations. Take-Two impaired US\$5,887.3m of goodwill in one reporting unit in FY2024--25 and does not name it.\cite{ttwo10k24,ttwo10k25} Values in \texttt{data/deal\_terms.csv}.}
+\normalsize
+
+\vspace{2pt}
+\exhibit{4}{\color{navy}\small: Share of each booked price recorded as goodwill and as identified intangible assets}\par
+\includegraphics[width=0.86\textwidth]{price-allocation.png}\par
+\src{purchase-price allocations in the acquirers' 10-K filings;\cite{ttwo10k23,ea10k21,ea10k22,u10k22} author's calculations. Shares can sum to more than 100\% where assumed debt and deferred tax exceed other net assets (Zynga).}
+
+%======================= PROMISED / MARKET =======================
+\newpage
+\section{Promised versus delivered}
+Each buyer described what the deal would add. The filings show how far that came true. The two sharpest tests are Take-Two's goodwill and Unity's earnings target.
+
+\exhibit{5}{\color{navy}\small: Promised versus delivered}\par
+\includegraphics[width=0.84\textwidth]{promised-vs-delivered.png}\par
+\src{Take-Two Form 10-K filings\cite{ttwo10k}; Unity merger announcement\cite{uann} and fourth-quarter 2024 results.\cite{uq4} ``Q4 2024 $\times$ 4'' is the author's annualisation of reported fourth-quarter Adjusted EBITDA (US\$106m), shown only for comparison with the run-rate target.}
+
+\section{What shareholders saw}
+Both listed buyers fell sharply on the day they announced: Take-Two by 13.1\% (S\&P 500: \textminus0.1\%) and Unity by 17.5\% (S\&P 500: \textminus0.4\%), close to close.\cite{yahoo} Both deals were partly or wholly paid in the buyer's own shares, so those falls also cut the price the sellers received: Take-Two's shares were 24.9\% lower at closing than the day before announcement, and Unity's 37.7\% lower.\cite{yahoo} That is a main reason Unity booked ironSource at US\$2.9bn against the \textasciitilde US\$4.4bn announced.\cite{uann,u10k22}
+
+\exhibit{6}{\color{navy}\small: Share price since announcement against the S\&P 500 (indexed, day before announcement = 100)}\par
+\includegraphics[width=0.9\textwidth]{share-prices.png}\par
+\src{Yahoo Finance daily adjusted closing prices to 27 November 2026, stored in \texttt{data/share\_prices.csv};\cite{yahoo} author's calculations. The S\&P 500 is a price index (no dividends). Neither Take-Two nor Unity paid a dividend over the period. EA's shares stopped trading on its delisting in August 2026\cite{eaf25} and Nazara listed only in 2021, after its 2019 deals,\cite{wiki} so neither is shown.}
+
+\section{How to read this review}
+Each US deal gets two pages: first the terms, the price and how it was accounted for; then what the filings show happened year by year, and where it stands now. Before-and-after comparisons use the acquirer's own annual figures. They describe what happened around each deal; with four cases, they cannot prove what the deal itself caused, and industry conditions (notably the post-pandemic slowdown in games spending) affect every company here. Verdicts summarise the reported numbers, not investment views. Key terms such as goodwill, amortisation and write-down are explained in plain English on page~\pageref{glossary}.
+
+%======================= TAKE-TWO 1 =======================
+\newpage
+\section{Take-Two Interactive / Zynga \hfill \protect\verdict{red}{WRITTEN DOWN}}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\begin{snapshot}{Deal snapshot}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Announced & 10 January 2022\cite{ttwoann}\\
+Closed & 23 May 2022\cite{ttwodone}\\
+Price & US\$9.86 a Zynga share: US\$3.50 cash + US\$6.36 in Take-Two stock\cite{ttwoann}\\
+Share ratio & 0.0350--0.0406 Take-Two shares per Zynga share, depending on Take-Two's price\cite{ttwoann}\\
+Value & US\$12.7bn enterprise value\cite{ttwoann}\\
+Premium & 64\% to Zynga's 7 Jan 2022 close\cite{ttwoann}\\
+Multiple & 4.5$\times$ Zynga's 2021 revenue of US\$2.80bn\cite{ttwoann,zynga10k}\\
+Promised & \textasciitilde US\$100m annual cost synergies within two years; >US\$500m annual Net Bookings opportunities\cite{ttwoann}\\
+Market reaction & Take-Two shares \textminus13.1\% on the day\cite{yahoo,vgc}\\
+\end{tabularx}
+\end{snapshot}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\subsection{The thesis}
+Take-Two, owner of \emph{Grand Theft Auto} and \emph{NBA 2K}, bought Zynga to become one of the largest publishers of mobile games, the industry's fastest-growing segment at the time.\cite{ttwoann} Zynga brought US\$2.80bn of revenue but only US\$56m of operating income in 2021.\cite{zynga10k}
+\subsection{How it was paid for}
+\begin{itemize}
+\item \textbf{Cash and shares.} The booked price of US\$9,521.8m was US\$3,992.4m in cash, 46.3m new Take-Two shares valued at US\$5,377.7m, and US\$151.7m of replacement staff awards.\cite{ttwo10k23}
+\item \textbf{New debt.} Take-Two sold US\$2.7bn of senior notes on 14 April 2022 to fund the cash portion, and took on Zynga's convertible notes, valued at US\$1,653.1m.\cite{ttwo10k23}
+\item \textbf{Why the booked price is lower than US\$12.7bn.} The headline counts Zynga's debt; the booked price nets it out. It also reflects Take-Two's share price at closing, 24.9\% below its pre-announcement level.\cite{ttwo10k23,yahoo}
+\end{itemize}
+\end{minipage}
+
+\subsection{Where the money went: purchase accounting}
+Of the US\$9.5bn, Take-Two recorded US\$5.53bn as identified intangible assets, led by US\$4.44bn of ``developed game technology'' written off over about seven years, and US\$5.99bn as goodwill.\cite{ttwo10k23} Those two choices drove the next four years of results. Amortising the intangibles puts a large non-cash charge into every year, and the goodwill sits on the balance sheet until the business is shown to be worth less.
+
+\exhibit{7}{\color{navy}\small: Take-Two revenue and operating margin; shaded year is FY2023, when Zynga closed}\par
+\includegraphics[width=\textwidth]{ttwo-revenue-margin.png}\par
+\src{Take-Two Form 10-K filings\cite{ttwo10k}; author's calculations. Fiscal years end 31 March.}
+
+%======================= TAKE-TWO 2 =======================
+\newpage
+\subsection{What happened, year by year}
+\begin{itemize}
+\item \textbf{FY2023: the business became mobile-first.} Zynga added US\$2,159.2m of revenue in its first ten months, lifting total revenue 52.6\% to US\$5,349.9m. Mobile rose from 11.5\% to 47.5\% of revenue.\cite{ttwo10k23} Amortisation of acquired intangibles jumped from US\$64.8m to US\$1,506.7m, and operating income swung from +US\$473.6m to \textminus US\$1,165.2m.\cite{ttwo10k}
+\item \textbf{FY2024: the first write-down.} Revenue was flat at US\$5,349.6m. Take-Two impaired US\$2,342.1m of goodwill in one reporting unit and US\$577.4m of acquired developed game technology. It cited lower forecasts for certain games, industry conditions and changes in strategy.\cite{ttwo10k24} The operating loss widened to US\$3,590.6m.\cite{ttwo10k24}
+\item \textbf{April 2024: cost cuts.} The board approved a programme to cancel several projects and cut about 5\% of staff, at an estimated cost of US\$160--200m, with over US\$165m of annual savings expected.\cite{ttwo205}
+\item \textbf{FY2025: the second write-down.} A further US\$3,545.2m goodwill impairment, plus US\$176.3m on acquired intangibles, took the operating loss to US\$4,391.1m on revenue of US\$5,633.6m.\cite{ttwo10k25} Mobile reached 52.2\% of revenue.\cite{ttwo10k25}
+\item \textbf{FY2026: back near break-even.} With no impairment and lower amortisation (US\$725.7m), the operating loss narrowed to US\$104.2m on record revenue of US\$6,656.4m, and operating cash flow recovered to US\$624.3m.\cite{ttwo10k}
+\end{itemize}
+
+\exhibit{8}{\color{navy}\small: Take-Two operating income, reported and before deal-related charges (US\$bn)}\par
+\includegraphics[width=\textwidth]{ttwo-bridge.png}\par
+\src{Take-Two Form 10-K filings (operating income; amortisation of intangible assets; goodwill impairment);\cite{ttwo10k} author's calculations. The line adds back amortisation of all intangible assets and goodwill impairment; it does not add back impairments of acquired intangibles or restructuring.}
+
+\textbf{\color{navy}Reading Exhibit 8.} Most of the reported losses are accounting charges created by the deal. Even with them added back, operating profit fell every year from US\$0.54bn in FY2022 to US\$0.08bn in FY2025, before recovering to US\$0.62bn in FY2026.\cite{ttwo10k} The deal added revenue, but in FY2023--25 it did not add profit at the operating level.
+
+\begin{keybox}
+\textbf{\color{navy}Where it stands (December 2026).} In the six months to 30 September 2026, revenue fell to US\$3.03bn from US\$3.28bn a year earlier, with an operating loss of US\$153m against US\$76m.\cite{ttwoq} Goodwill stood at US\$1.06bn, with no further impairment.\cite{ttwoq} The shares have returned 39.9\% since the day before announcement, against 56.0\% for the S\&P 500.\cite{yahoo} \textbf{What it means:} the mobile scale was bought, but most of the price has been written off and the combined company has yet to earn more than Take-Two did alone.
+\end{keybox}
+
+%======================= EA 1 =======================
+\newpage
+\section{Electronic Arts / Codemasters, Glu Mobile, Playdemic \hfill \protect\verdict{amber}{HELD UP, THEN SOLD}}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\begin{snapshot}{Deal snapshot}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Codemasters & 604p a share in cash, \textasciitilde US\$7.98; implied EV US\$1.2bn; announced 14 Dec 2020,\cite{eacm} closed 18 Feb 2021\cite{eacmdone}\\
+Glu Mobile & US\$12.50 a share in cash; equity value US\$2.4bn, EV US\$2.1bn after US\$364m net cash; 3.9$\times$ 2020 revenue; announced 8 Feb 2021,\cite{eaglu,glu10k} closed 29 Apr 2021\cite{eagludone}\\
+Playdemic & US\$1.4bn cash from AT\&T/WarnerMedia; agreed 23 Jun 2021,\cite{eapdann} closed 20 Sep 2021\cite{eapd}\\
+Booked total & US\$4.63bn net of cash acquired, all cash\cite{ea10k21,ea10k22}\\
+\end{tabularx}
+\end{snapshot}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\subsection{The thesis}
+Three cash deals in seven months. Codemasters added racing games to EA's sports portfolio. Glu and Playdemic added mobile live-service games, with Glu's casual sports and lifestyle expertise to be applied to EA's own brands.\cite{ea10k21,ea10k22}
+\subsection{How it was paid for}
+\begin{itemize}
+\item \textbf{Cash on hand.} All three were paid in cash: US\$1,227m for Codemasters, US\$2,002m for Glu (after US\$332m of Glu's own cash) and US\$1,401m for Playdemic, net of cash acquired.\cite{ea10k21,ea10k22}
+\item \textbf{Deal costs.} Transaction costs were about US\$9m (Codemasters), US\$15m (Glu) and US\$11m (Playdemic).\cite{ea10k21,ea10k22} EA also took over Glu staff awards worth US\$133m, of which US\$110m was expensed as pay after closing.\cite{ea10k22}
+\item \textbf{Buybacks continued.} EA kept repurchasing about US\$1.3bn of its own shares a year in FY2022--24.\cite{ea10k}
+\end{itemize}
+\end{minipage}
+
+\subsection{Where the money went: purchase accounting}
+Of US\$4.63bn, EA recorded US\$1.26bn as identified intangible assets and US\$3.52bn as goodwill, 74--80\% of each price.\cite{ea10k21,ea10k22} Unlike Zynga, the intangibles were small, so amortisation rose only modestly: from US\$30m in FY2021 to US\$183m in FY2022, then down to US\$66m by FY2026.\cite{ea10k}
+
+\exhibit{9}{\color{navy}\small: EA revenue and operating margin; shaded FY2021--22, when the three deals closed}\par
+\includegraphics[width=\textwidth]{ea-revenue-margin.png}\par
+\src{EA Form 10-K filings\cite{ea10k}; author's calculations. Fiscal years end around 31 March. FY2020 net income includes a one-off tax benefit; operating margin is unaffected.}
+
+%======================= EA 2 =======================
+\newpage
+\subsection{What happened, year by year}
+\begin{itemize}
+\item \textbf{FY2021--22: bigger, slightly less profitable.} Revenue rose from US\$5,537m (FY2020) to US\$5,629m and then US\$6,991m. Operating margin fell from 26.1\% to 18.6\% and then 16.1\%.\cite{ea10k} Goodwill rose from US\$1,885m to US\$5,387m.\cite{ea10k}
+\item \textbf{FY2023: first restructuring.} In March 2023 EA approved a plan cutting about 6\% of its workforce and writing off some intellectual property, costing an estimated US\$170--200m.\cite{ea205a} Restructuring charges were US\$111m for the year; revenue reached US\$7,426m.\cite{ea10k}
+\item \textbf{FY2024: second restructuring.} In February 2024 a further plan cut about 5\% of staff at an estimated US\$125--165m.\cite{ea205b} Operating margin recovered to 20.1\% on revenue of US\$7,562m.\cite{ea10k}
+\item \textbf{FY2025--26: flat revenue, more buybacks.} Revenue was US\$7,463m and then US\$7,531m. EA repurchased US\$2,508m of shares in FY2025.\cite{ea10k} FY2026 operating margin dropped to 15.4\% (US\$1,162m).\cite{ea10k}
+\item \textbf{No write-down.} Goodwill was US\$5,388m at FY2026 year-end, unchanged since FY2022, with no impairment recorded.\cite{ea10k}
+\end{itemize}
+
+\subsection{Did it work?}
+Better than Take-Two's deal, on every measure here. EA paid about half of Zynga's booked price for three businesses and recorded no impairment. Its cash generation held: operating cash flow to assets moved from 16.0\% to 15.2\%, and operating cash flow reached US\$2.55bn in FY2026.\cite{ea10k} But the margin did not improve. The three-year average fell from 21.6\% to 19.5\%, or from 24.7\% on a baseline with no deal months.\cite{ea10k} Revenue growth after FY2023 was close to zero.\cite{ea10k}
+
+\begin{keybox}
+\textbf{\color{navy}Postscript: the buyer was bought.} On 28 September 2025 EA agreed to be taken private by PIF, Silver Lake and Affinity Partners for US\$210 a share in cash. That was a 25\% premium to the unaffected US\$168.32, for an enterprise value of about US\$55bn, financed with about US\$36bn of equity and US\$20bn of committed debt.\cite{ealbo} The deal closed on 4 August 2026, funded partly by new bank loans of US\$6.125bn, \texteuro1.725bn and US\$3.25bn;\cite{ealbodone} EA's shares then stopped trading.\cite{eaf25} \textbf{What it means:} the buyers paid for a business generating steady cash flow, which the 2021 deals did not damage.
+\end{keybox}
+
+%======================= UNITY 1 =======================
+\newpage
+\section{Unity Software / ironSource \hfill \protect\verdict{amber}{PROMISE MISSED}}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\begin{snapshot}{Deal snapshot}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Announced & 13 July 2022\cite{uann}\\
+Closed & 7 November 2022\cite{udone}\\
+Price & 0.1089 Unity shares per ironSource share, all stock\cite{umerger}\\
+Value & \textasciitilde US\$4.4bn at announcement\cite{uann}\\
+Premium & 74\% to 30-day average exchange ratio\cite{uann}\\
+Multiple & 8.0$\times$ ironSource's 2021 revenue of US\$553.5m\cite{uann,is20f}\\
+Promised & US\$1bn Adjusted EBITDA run rate by end-2024; US\$300m annual EBITDA synergies by year three; up to US\$2.5bn buyback\cite{uann}\\
+Market reaction & Unity shares \textminus17.5\% on the day, alongside a guidance cut\cite{yahoo,uann}\\
+\end{tabularx}
+\end{snapshot}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\subsection{The thesis}
+Combine Unity's game engine (``Create'') with ironSource's app-monetisation and advertising tools (``Grow'') into one platform for building, running and earning from live games.\cite{uann}
+\subsection{How it was paid for}
+\begin{itemize}
+\item \textbf{All in shares.} Unity issued 112,547,375 new shares, valued at about US\$2.8bn, and took over ironSource staff awards worth US\$126.7m. The booked price was US\$2,915.6m.\cite{u10k22}
+\item \textbf{Why only US\$2.9bn.} Because the price was fixed in shares, the 37.7\% fall in Unity's share price between announcement and closing cut the value delivered by about a third.\cite{yahoo,u10k22}
+\item \textbf{Deal costs.} Unity recorded US\$33.0m of transaction costs in 2022.\cite{u10k22}
+\end{itemize}
+\end{minipage}
+
+\subsection{Where the money went: purchase accounting}
+Unity recorded US\$1,270.0m of identified intangibles and US\$1,543.1m of goodwill, 53\% of the booked price.\cite{u10k22} ironSource contributed US\$120.3m of revenue in its first eight weeks.\cite{u10k22} Amortisation of intangibles was US\$515.5m in 2023, US\$353.4m in 2024 and US\$418.7m in 2025.\cite{u10k24,u10k25} Together with stock-based pay of US\$648.7m, US\$469.1m and US\$380.2m, those two non-cash items exceeded the operating loss in each of those years.\cite{u10k24,u10k25,u10k}
+
+\exhibit{10}{\color{navy}\small: Unity revenue and operating margin; shaded 2022, when ironSource closed}\par
+\includegraphics[width=\textwidth]{u-revenue-margin.png}\par
+\src{Unity Form 10-K filings\cite{u10k}; author's calculations. Fiscal years end 31 December.}
+
+%======================= UNITY 2 =======================
+\newpage
+\subsection{What happened, year by year}
+\begin{itemize}
+\item \textbf{2023: a revenue jump, then a pricing backlash.} With a full year of ironSource, Grow revenue nearly doubled, from US\$674.9m to US\$1,328.1m, and total revenue reached US\$2,187.3m.\cite{u10k24} In the third quarter Unity announced a new engine pricing model; customers responded with ``a boycott'' and slower renewals, which Unity says hurt Grow revenue in the second half.\cite{u10k24}
+\item \textbf{October--November 2023: leadership change.} Chief executive John Riccitiello retired on 9 October 2023.\cite{uceo} In November Unity began closing about 14 offices and ended its services agreement with Weta FX,\cite{uweta} adding about US\$99m of one-off revenue to the fourth quarter.\cite{u10k24}
+\item \textbf{2024: the reset.} In January 2024 Unity cut about 1,800 roles, around 25\% of staff,\cite{u205} and the ironSource founders left their operating roles.\cite{u10k24} Separation costs were about US\$214m, mostly accelerated equity awards. Revenue fell to US\$1,813.3m, and Adjusted EBITDA was US\$390m against the US\$1bn target.\cite{u10k24,uq4}
+\item \textbf{2025: stabilising.} Revenue edged up to US\$1,849.6m as Unity moved its ad network to a new AI platform, ``Unity Vector''.\cite{u10k25} The operating loss narrowed to US\$479.1m, Adjusted EBITDA was US\$408.8m, and operating cash flow was US\$423.0m.\cite{u10k25,u10k}
+\end{itemize}
+
+\exhibit{11}{\color{navy}\small: Unity revenue by segment (US\$m)}\par
+\includegraphics[width=\textwidth]{unity-segments.png}\par
+\src{Unity Form 10-K revenue tables, 2024 and 2025.\cite{u10k24,u10k25} Create 2023 includes about US\$99m of one-off Weta FX revenue.}
+
+\begin{keybox}
+\textbf{\color{navy}Where it stands (December 2026).} Revenue for the nine months to 30 September 2026 was US\$1.68bn, up from US\$1.35bn a year earlier. Unity reported an operating profit of US\$101m in the third quarter and nine-month operating cash flow of US\$501m.\cite{uq3} Goodwill of US\$3.16bn has not been impaired.\cite{uq3} The shares have returned 26.5\% since the day before announcement, against 91.1\% for the S\&P 500.\cite{yahoo} \textbf{What it means:} the advertising business is now most of Unity's revenue and the company is turning profitable, but four years late and at well under half the promised earnings.
+\end{keybox}
+
+%======================= NAZARA =======================
+\newpage
+\section{Nazara Technologies / Sportskeeda, Kiddopia \hfill \protect\verdict{amber}{SCALE OVER MARGIN}}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\begin{snapshot}{Deal snapshot}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Sportskeeda & 67\% for \rupee{}44cr, 2019\cite{wiki}\\
+Kiddopia & 51\% of Paper Boat Apps for \rupee{}83.5cr, 2019\cite{wiki}\\
+Listing & NSE and BSE, March 2021\cite{wiki}\\
+Then & About 48\% more of Paper Boat Apps for \rupee{}300cr (Sep 2024);\cite{bspb} 19.35\% more of Sportskeeda's parent for \rupee{}145.5cr (2024);\cite{bsabs} 47.7\% of PokerBaazi's parent for \rupee{}982cr (2024);\cite{bspoker} Curve Games for \rupee{}247cr (2025)\cite{bscurve}\\
+\end{tabularx}
+\end{snapshot}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\subsection{The thesis}
+Nazara, a listed Indian games company, built itself by buying controlling stakes in niche leaders, then buying out the founders.\cite{wiki,bspb,bsabs} The 2019 deals added sports media (Sportskeeda) and children's learning apps (Kiddopia).\cite{wiki}
+\subsection{What happened}
+\begin{itemize}
+\item \textbf{Fourfold scale.} Average revenue rose from \rupee{}177cr (FY2017--19) to \rupee{}722cr (FY2021--23), and reached \rupee{}1,829cr in FY2026.\cite{screener}
+\item \textbf{Thinner margins.} Average operating margin before depreciation fell from 23.1\% to 10.6\%, and was \textminus1.5\% in FY2026, an operating loss of \rupee{}28cr.\cite{screener}
+\item \textbf{Returns halved.} Return on assets fell from 8.2\% to 2.9\% and return on equity from 9.8\% to 4.2\% across the two windows.\cite{screener}
+\item \textbf{A bigger balance sheet.} Total assets grew from \rupee{}509cr (FY2019) to \rupee{}4,418cr (FY2025) as the deals and the listing added capital.\cite{screener}
+\end{itemize}
+\end{minipage}
+
+\vspace{4pt}
+\exhibit{12}{\color{navy}\small: Nazara revenue and operating margin (before depreciation); shaded FY2020, the first year with both 2019 deals}\par
+\includegraphics[width=0.82\textwidth]{nazara-revenue-margin.png}\par
+\src{Nazara consolidated statements via Screener.in\cite{screener}; author's calculations. Fiscal years end 31 March. Revenue in thousand crore rupees.}
+
+\exhibit{13}{\color{navy}\small: Nazara, selected annual figures (\rupee{}crore)}\par\vspace{2pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}X*{8}{>{\raggedleft\arraybackslash}X}@{}}
+\toprule
+ & FY19 & FY20 & FY21 & FY22 & FY23 & FY24 & FY25 & FY26 \\
+\midrule
+Revenue & 170 & 247 & 454 & 622 & 1,091 & 1,138 & 1,624 & 1,829 \\
+Operating profit & 15 & \textminus7 & 39 & 86 & 102 & 99 & 115 & \textminus28 \\
+Net profit & 7 & \textminus27 & 14 & 51 & 61 & 75 & 51 & 82 \\
+Operating cash flow & 19 & \textminus2 & 68 & 62 & 8 & 91 & 66 & 149 \\
+Total assets & 509 & 773 & 1,018 & 1,404 & 1,698 & 2,753 & 4,418 & 4,342 \\
+\bottomrule
+\end{tabularx}\par
+\src{Screener.in consolidated statements.\cite{screener} Operating profit is before depreciation, interest and tax.}
+\normalsize
+
+\begin{keybox}
+\textbf{\color{navy}Where it stands (December 2026).} Revenue in the quarter to September 2026 was \rupee{}803cr, up 53\% on a year earlier, at an 11\% operating margin, after a negative margin in FY2026.\cite{screener} \textbf{What it means:} acquisitions keep adding scale; whether margins recover depends on integrating the latest, larger purchases.
+\end{keybox}
+{\color{grey}\scriptsize Nazara does not file with the SEC. Its financial figures come from consolidated statements compiled by Screener.in, and its deal terms from press reports. Sources differ on the PokerBaazi price (\rupee{}982cr in Business Standard's report; \rupee{}832cr on Wikipedia); this review uses Business Standard.}
+
+%======================= WHY ACQUIRE =======================
+\newpage
+\section{Why acquire anyway?}
+If the history of acquisitions is so mixed, why do companies keep doing them? Research on thousands of deals finds that, on average, the buyer's shareholders gain little or nothing: sellers capture most of the value,\cite{andrade2001} and in 1998--2001 buyers' shareholders lost about 12 cents for every dollar spent, US\$240bn in total, mostly in a few very large deals.\cite{moeller2005} Yet the same research finds reasons deals still get done. Each one shows up in the four cases here.
+
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Reason} & \textbf{What research says} & \textbf{What our deals show} \\
+\midrule
+\textbf{1. Buying time} & Building a new business takes years; buying one takes months. Some studies find combined companies do run more efficiently afterwards.\cite{healy1992} & Mobile went from 11.5\% to 47.5\% of Take-Two's revenue in one year.\cite{ttwo10k23} Unity's advertising revenue (Grow) roughly doubled, from US\$675m to US\$1,328m.\cite{u10k24} \\
+\rowcolor{light} \textbf{2. Paying with expensive shares} & When a company's shares are highly valued, using them as money makes a deal look cheap. Firms whose shares are overpriced make more deals and later write off more goodwill.\cite{shleifer2003,gu2011} & Take-Two paid 56\% of Zynga's booked price in its own shares;\cite{ttwo10k23} Unity paid 100\% in shares.\cite{u10k22} Take-Two later wrote off US\$5.9bn of goodwill.\cite{ttwo10k24,ttwo10k25} \\
+\textbf{3. Confidence and the ``winner's curse''} & The bidder that wins is usually the one most optimistic about the target, so it tends to overpay.\cite{roll1986} & Take-Two paid a 64\% premium over Zynga's share price;\cite{ttwoann} Unity offered a 74\% premium for ironSource.\cite{uann} \\
+\rowcolor{light} \textbf{4. Spare cash} & Managers of cash-rich companies tend to spend cash on growth, including acquisitions, rather than return it to shareholders.\cite{jensen1986} & EA paid US\$4.63bn in cash in 2021\cite{ea10k21,ea10k22} while also buying back about US\$1.3bn of its shares a year.\cite{ea10k} In EA's case the deals held up. \\
+\textbf{5. The accounting delays the bad news} & Under US rules, goodwill is not charged against profit year by year; it is only written down when a test shows the business is worth less.\cite{asc350} & Zynga closed in May 2022; the first goodwill write-down came in FY2024.\cite{ttwodone,ttwo10k24} In 2025 Unity reported an operating loss of US\$479m but ``Adjusted EBITDA'' of +US\$409m, a measure that leaves out deal amortisation and share-based pay.\cite{u10k25} \\
+\rowcolor{light} \textbf{6. Timing and cheap money} & Deal activity comes in waves, when share prices are high and money is cheap.\cite{andrade2001} & All five US deals were agreed between December 2020 and July 2022, during the pandemic boom in gaming;\cite{eacm,uann} the US Federal Reserve began raising rates only in March 2022.\cite{fed2022} \\
+\textbf{7. No one sees the alternative} & What would have happened without the deal can never be observed, so every board can argue its deal was needed. & We cannot tell how Take-Two would have done without mobile, or Unity without ironSource. This review makes no such claim (see Method). \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\vspace{6pt}
+\begin{keybox}
+\textbf{\color{navy}Bottom line.} Companies keep buying because a deal solves a real problem fast: it fills a strategic gap, it can be paid for with highly valued shares or spare cash, and its costs show up slowly in the accounts. The averages are weak, but no board expects its own deal to be average. In our sample, the deals paid for in cash (EA) held up. The two paid for largely in shares at big premiums were either written down (Take-Two) or missed their promises (Unity).
+\end{keybox}
+
+
+\vspace{2pt}
+\subsection{Key terms in plain English}\label{glossary}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{34mm}X@{}}
+
+\textbf{\textcolor{navy}{Booked price}} & What the buyer recorded as the cost of the deal on completion day. It can differ from the headline price because of debt, cash and share-price moves.\\
+\textbf{\textcolor{navy}{Goodwill}} & The part of the price not linked to any specific asset: mostly the hope of future growth and savings. It stays on the balance sheet until it is \emph{written down}.\\
+\textbf{\textcolor{navy}{Intangible assets}} & Specific non-physical assets the buyer identifies, such as game code, brands and user relationships. Their cost is spread over their useful life (\emph{amortisation}), a yearly charge against profit that uses no cash.\\
+\textbf{\textcolor{navy}{Write-down (impairment)}} & A one-off charge when the buyer admits part of what it paid is no longer worth it.\\
+\textbf{\textcolor{navy}{Operating margin}} & Operating profit as a share of revenue: how many cents of profit each dollar of sales brings in.\\
+\textbf{\textcolor{navy}{Enterprise value (EV)}} & The price for the whole company, including its debt and net of its cash.\\
+\textbf{\textcolor{navy}{Adjusted EBITDA}} & A company-defined profit measure that leaves out amortisation, share-based pay and one-off costs. It is usually much higher than reported profit.\\
+\end{tabularx}}
+
+%======================= TIMELINE =======================
+\newpage
+\section{Timeline of key events}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{22mm}p{18mm}X@{}}
+\toprule
+\textbf{Date} & \textbf{Company} & \textbf{Event} \\
+\midrule
+2019 & Nazara & Buys 67\% of Sportskeeda and 51\% of Paper Boat Apps (Kiddopia)\cite{wiki} \\
+14 Dec 2020 & EA & Agrees to buy Codemasters at 604p a share, EV US\$1.2bn\cite{eacm} \\
+8 Feb 2021 & EA & Agrees to buy Glu Mobile at US\$12.50 a share\cite{eaglu} \\
+18 Feb 2021 & EA & Codemasters closes\cite{eacmdone} \\
+Mar 2021 & Nazara & Lists on NSE and BSE\cite{wiki} \\
+29 Apr 2021 & EA & Glu closes\cite{eagludone} \\
+23 Jun 2021 & EA & Agrees to buy Playdemic for US\$1.4bn\cite{eapdann} \\
+20 Sep 2021 & EA & Playdemic closes\cite{eapd} \\
+10 Jan 2022 & Take-Two & Agrees to buy Zynga, EV US\$12.7bn; shares \textminus13.1\%\cite{ttwoann,yahoo} \\
+14 Apr 2022 & Take-Two & Sells US\$2.7bn of senior notes to fund the cash portion\cite{ttwo10k23} \\
+23 May 2022 & Take-Two & Zynga closes\cite{ttwodone} \\
+13 Jul 2022 & Unity & Agrees to merge with ironSource, \textasciitilde US\$4.4bn; shares \textminus17.5\%\cite{uann,yahoo} \\
+7 Nov 2022 & Unity & ironSource closes; booked at US\$2.9bn\cite{udone,u10k22} \\
+27 Mar 2023 & EA & Restructuring: \textasciitilde6\% of workforce\cite{ea205a} \\
+Q3 2023 & Unity & New engine pricing triggers customer boycott\cite{u10k24} \\
+9 Oct 2023 & Unity & CEO John Riccitiello retires\cite{uceo} \\
+Nov 2023 & Unity & Closes \textasciitilde14 offices; ends Weta FX services agreement\cite{uweta} \\
+8 Jan 2024 & Unity & Cuts \textasciitilde1,800 roles (\textasciitilde25\%)\cite{u205} \\
+27 Feb 2024 & EA & Restructuring: \textasciitilde5\% of workforce\cite{ea205b} \\
+FY2024 & Take-Two & US\$2,342.1m goodwill impairment\cite{ttwo10k24} \\
+16 Apr 2024 & Take-Two & Cost-reduction programme: \textasciitilde5\% of workforce\cite{ttwo205} \\
+2024 & Nazara & Buys more of Paper Boat Apps and Sportskeeda, and 47.7\% of PokerBaazi's parent\cite{bspb,bsabs,bspoker} \\
+FY2025 & Take-Two & US\$3,545.2m goodwill impairment\cite{ttwo10k25} \\
+2025 & Nazara & Buys Curve Games for \rupee{}247cr\cite{bscurve} \\
+28 Sep 2025 & EA & Agrees to be taken private at US\$210 a share\cite{ealbo} \\
+4 Aug 2026 & EA & Take-private closes; shares delisted\cite{ealbodone,eaf25} \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+%======================= METHOD + SOURCES =======================
+\section{Method and definitions}
+\footnotesize
+\begin{itemize}
+\item \textbf{Windows.} For each deal, year 0 is the acquirer's fiscal year in which the deal (or most of it) closed, and is left out. The three years before (years \textminus3 to \textminus1) are compared with the three years after (+1 to +3). EA's three deals span FY2021--22; its main comparison keeps FY2019--21 for continuity, and a clean FY2018--20 baseline is shown as a check.
+\item \textbf{Measures.} Operating margin = operating income / revenue; before impairment adds back goodwill impairment. Operating cash flow / assets uses year-end total assets. Averages are of annual ratios. Revenue change is $(\bar R_\text{after}/\bar R_\text{before})^{1/\Delta}-1$, where $\Delta$ is the gap between window midpoints (four years; five for EA's clean baseline). Deal multiples divide the headline value by the target's last full-year revenue before announcement.
+\item \textbf{Share prices.} Returns run from the last close before announcement to 27 November 2026, using adjusted closes. Day-of moves are close to close.
+\item \textbf{What this can and cannot show.} The comparisons describe performance around each deal. They do not separate acquired from organic revenue, adjust for industry conditions, or estimate what would have happened without the deal. With four cases, no statistical test can reach significance (the smallest possible two-sided p-value of a sign test on four firms is 0.125).
+\item \textbf{Traceability.} Every Take-Two, EA and Unity annual figure is traced to the 10-K that reports it in \texttt{data/sources.csv}; deal terms and purchase accounting are in \texttt{data/deal\_terms.csv} with accession numbers. An independent script re-computes all 108 before-and-after figures.
+\item \textbf{Fuller treatment.} The accompanying paper sets out the literature, method and sensitivity checks: \emph{Financial Performance Around Gaming-Industry Acquisitions: Four Descriptive Case Studies} (\texttt{research/revised-paper.pdf}).
+\end{itemize}
+\normalsize
+
+\renewcommand{\refname}{Sources}
+\footnotesize
+\begin{thebibliography}{99}
+\bibitem{ttwoann} Take-Two Interactive, Form 8-K and Exhibit 99.1 (merger agreement and press release), 10 January 2022. SEC accession 0001193125-22-005771. \url{https://www.sec.gov/Archives/edgar/data/946581/000119312522005771/}
+\bibitem{ttwodone} Take-Two Interactive, Form 8-K (completion of the Zynga combination), 26 May 2022. Accession 0001193125-22-160004. \url{https://www.sec.gov/Archives/edgar/data/946581/000119312522160004/}
+\bibitem{ttwo10k} Take-Two Interactive, Form 10-K annual reports, FY2018--FY2026. Accessions 0001628280-19-006691, -20-008291, -21-010627, -22-014580, -23-019851, -24-024623, -25-026694 and 0001628280-26-037434 (FY2026). Figure-by-figure mapping in \texttt{data/sources.csv}. \url{https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000946581&type=10-K}
+\bibitem{ttwo10k23} Take-Two Interactive, Form 10-K for FY2023 (Note 20, Acquisitions; Note 11, Debt; MD\&A), accession 0001628280-23-019851. \url{https://www.sec.gov/Archives/edgar/data/946581/000162828023019851/}
+\bibitem{ttwo10k24} Take-Two Interactive, Form 10-K for FY2024 (Impairments; MD\&A), accession 0001628280-24-024623. \url{https://www.sec.gov/Archives/edgar/data/946581/000162828024024623/}
+\bibitem{ttwo10k25} Take-Two Interactive, Form 10-K for FY2025 (Impairments; MD\&A), accession 0001628280-25-026694. \url{https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/}
+\bibitem{ttwo205} Take-Two Interactive, Form 8-K, Items 2.05 and 7.01 (cost reduction program), 16 April 2024. Accession 0001628280-24-016440. \url{https://www.sec.gov/Archives/edgar/data/946581/000162828024016440/}
+\bibitem{ttwoq} Take-Two Interactive, Form 10-Q for the quarter ended 30 September 2026, filed 9 November 2026. Accession 0001628280-26-072254. \url{https://www.sec.gov/Archives/edgar/data/946581/000162828026072254/}
+\bibitem{zynga10k} Zynga Inc., Form 10-K for 2021 (revenue US\$2,800.5m; operating income US\$55.8m). Accession 0001564590-22-007217. \url{https://www.sec.gov/Archives/edgar/data/1439404/000156459022007217/}
+\bibitem{vgc} Video Games Chronicle, report: Take-Two shares decline following Zynga deal announcement, January 2022. \url{https://www.videogameschronicle.com/news/take-two-shares-suffer-major-decline-following-zynga-deal-announcement/}
+\bibitem{eacm} Electronic Arts, Form 8-K (Codemasters Rule 2.7 announcement), 14 December 2020. Accession 0000712515-20-000092. \url{https://www.sec.gov/Archives/edgar/data/712515/000071251520000092/}
+\bibitem{eacmdone} Electronic Arts, Form 8-K (completion of Codemasters acquisition), 18 February 2021. Accession 0000712515-21-000028. \url{https://www.sec.gov/Archives/edgar/data/712515/000071251521000028/}
+\bibitem{eaglu} Electronic Arts, Form 8-K (Glu Mobile merger agreement), 8 February 2021. Accession 0001193125-21-032346. \url{https://www.sec.gov/Archives/edgar/data/712515/000119312521032346/}
+\bibitem{eagludone} Electronic Arts, Form 8-K (completion of Glu Mobile acquisition), 29 April 2021. Accession 0000712515-21-000033. \url{https://www.sec.gov/Archives/edgar/data/712515/000071251521000033/}
+\bibitem{eapdann} Electronic Arts, Form 8-K (agreement to acquire Playdemic), 23 June 2021. Accession 0001193125-21-196861. \url{https://www.sec.gov/Archives/edgar/data/712515/000119312521196861/}
+\bibitem{eapd} Electronic Arts, Form 8-K (completion of Playdemic acquisition), 20 September 2021. Accession 0000712515-21-000138. \url{https://www.sec.gov/Archives/edgar/data/712515/000071251521000138/}
+\bibitem{glu10k} Glu Mobile Inc., Form 10-K for 2020 (revenue US\$540.5m). Accession 0001558370-21-002009. \url{https://www.sec.gov/Archives/edgar/data/1366246/000155837021002009/}
+\bibitem{ea10k21} Electronic Arts, Form 10-K for FY2021 (Note 7, Business Combinations: Codemasters), accession 0000712515-21-000064. \url{https://www.sec.gov/Archives/edgar/data/712515/000071251521000064/}
+\bibitem{ea10k22} Electronic Arts, Form 10-K for FY2022 (Note 7, Business Combinations: Glu, Playdemic), accession 0000712515-22-000011. \url{https://www.sec.gov/Archives/edgar/data/712515/000071251522000011/}
+\bibitem{ea10k} Electronic Arts, Form 10-K annual reports, FY2018--FY2026, and Form 10-K/A for FY2026. Accessions 0000712515-19-000019, -20-000019, -21-000064, -22-000011, -23-000028, -24-000023, -25-000022, 0001628280-26-033617 (FY2026) and 0001308179-26-000382 (10-K/A). Mapping in \texttt{data/sources.csv}. \url{https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000712515&type=10-K}
+\bibitem{ea205a} Electronic Arts, Form 8-K, Item 2.05 (restructuring plan), 29 March 2023. Accession 0000712515-23-000018. \url{https://www.sec.gov/Archives/edgar/data/712515/000071251523000018/}
+\bibitem{ea205b} Electronic Arts, Form 8-K, Item 2.05 (restructuring plan), 28 February 2024. Accession 0000712515-24-000009. \url{https://www.sec.gov/Archives/edgar/data/712515/000071251524000009/}
+\bibitem{ealbo} Electronic Arts, Form 8-K and Exhibit 99.1 (agreement to be acquired by PIF, Silver Lake and Affinity Partners), 29 September 2025. Accession 0001140361-25-036415. \url{https://www.sec.gov/Archives/edgar/data/712515/000114036125036415/}
+\bibitem{ealbodone} Electronic Arts, Form 8-K (completion of the merger, credit agreement, delisting), 4 August 2026. Accession 0001140361-26-031157. \url{https://www.sec.gov/Archives/edgar/data/712515/000114036126031157/}
+\bibitem{eaf25} Form 25-NSE, notification of removal from listing of Electronic Arts common stock, 4 August 2026. Accession 0001354457-26-000757. \url{https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000712515&type=25-NSE}
+\bibitem{uann} Unity Software, Form 8-K and Exhibit 99.1 (ironSource merger announcement and updated guidance), 13 July 2022. Accession 0001193125-22-192279. \url{https://www.sec.gov/Archives/edgar/data/1810806/000119312522192279/}
+\bibitem{umerger} Unity Software, Form 8-K (Agreement and Plan of Merger), 15 July 2022. Accession 0001193125-22-193960. \url{https://www.sec.gov/Archives/edgar/data/1810806/000119312522193960/}
+\bibitem{udone} Unity Software, Form 8-K (completion of the ironSource merger), 7 November 2022. Accession 0001193125-22-279161. \url{https://www.sec.gov/Archives/edgar/data/1810806/000119312522279161/}
+\bibitem{is20f} ironSource Ltd., Form 20-F for 2021 (revenue US\$553.5m). Accession 0001104659-22-039720. \url{https://www.sec.gov/Archives/edgar/data/1837430/000110465922039720/}
+\bibitem{u10k22} Unity Software, Form 10-K for 2022 (Note 5, Business Combinations: ironSource), accession 0001810806-23-000016. \url{https://www.sec.gov/Archives/edgar/data/1810806/000181080623000016/}
+\bibitem{u10k24} Unity Software, Form 10-K for 2024 (revenue by segment; Adjusted EBITDA reconciliation; restructuring; risk factors), accession 0001810806-25-000026. \url{https://www.sec.gov/Archives/edgar/data/1810806/000181080625000026/}
+\bibitem{u10k25} Unity Software, Form 10-K for 2025 (revenue by segment; Adjusted EBITDA reconciliation), accession 0001810806-26-000011. \url{https://www.sec.gov/Archives/edgar/data/1810806/000181080626000011/}
+\bibitem{u10k} Unity Software, Form 10-K annual reports, 2019--2025. Accessions 0001810806-21-000052, -22-000004, -23-000016, -24-000053, -25-000026 and 0001810806-26-000011 (2025). Mapping in \texttt{data/sources.csv}. \url{https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001810806&type=10-K}
+\bibitem{uceo} Unity Software, Form 8-K, Items 2.02 and 5.02 (retirement of President and CEO), 10 October 2023. Accession 0001193125-23-253118. \url{https://www.sec.gov/Archives/edgar/data/1810806/000119312523253118/}
+\bibitem{uweta} Unity Software, Form 8-K, Items 2.05 and 8.01 (office closures; Weta FX amendment), 28 November 2023. Accession 0001810806-23-000187. \url{https://www.sec.gov/Archives/edgar/data/1810806/000181080623000187/}
+\bibitem{u205} Unity Software, Form 8-K, Item 2.05 (workforce reduction), 8 January 2024. Accession 0001810806-24-000006. \url{https://www.sec.gov/Archives/edgar/data/1810806/000181080624000006/}
+\bibitem{uq4} Unity Software, Form 8-K and Exhibit 99.1 (fourth quarter and full year 2024 results), 20 February 2025. Accession 0001810806-25-000021. \url{https://www.sec.gov/Archives/edgar/data/1810806/000181080625000021/}
+\bibitem{uq3} Unity Software, Form 10-Q for the quarter ended 30 September 2026, filed 5 November 2026. Accession 0001810806-26-000055. \url{https://www.sec.gov/Archives/edgar/data/1810806/000181080626000055/}
+\bibitem{jensen1986} Jensen, M. C. (1986). Agency costs of free cash flow, corporate finance, and takeovers. \emph{American Economic Review}, 76(2), 323--329.
+\bibitem{roll1986} Roll, R. (1986). The hubris hypothesis of corporate takeovers. \emph{Journal of Business}, 59(2), 197--216.
+\bibitem{shleifer2003} Shleifer, A. and Vishny, R. W. (2003). Stock market driven acquisitions. \emph{Journal of Financial Economics}, 70(3), 295--311.
+\bibitem{moeller2005} Moeller, S. B., Schlingemann, F. P. and Stulz, R. M. (2005). Wealth destruction on a massive scale? A study of acquiring-firm returns in the recent merger wave. \emph{Journal of Finance}, 60(2), 757--782.
+\bibitem{andrade2001} Andrade, G., Mitchell, M. and Stafford, E. (2001). New evidence and perspectives on mergers. \emph{Journal of Economic Perspectives}, 15(2), 103--120.
+\bibitem{healy1992} Healy, P. M., Palepu, K. G. and Ruback, R. S. (1992). Does corporate performance improve after mergers? \emph{Journal of Financial Economics}, 31(2), 135--175.
+\bibitem{gu2011} Gu, F. and Lev, B. (2011). Overpriced shares, ill-advised acquisitions, and goodwill impairment. \emph{The Accounting Review}, 86(6), 1995--2022.
+\bibitem{asc350} Financial Accounting Standards Board, Accounting Standards Codification Topic 350, \emph{Intangibles---Goodwill and Other} (goodwill is not amortised and is tested for impairment at least annually). \url{https://asc.fasb.org/350}
+\bibitem{fed2022} Board of Governors of the Federal Reserve System, FOMC statement, 16 March 2022 (target range raised to 1/4 to 1/2 percent). \url{https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm}
+\bibitem{yahoo} Yahoo Finance, daily adjusted closing prices for TTWO, U and the S\&P 500 (\textasciicircum GSPC), 7 January 2022 to 27 November 2026, retrieved 8 December 2026; stored in \texttt{data/share\_prices.csv}. \url{https://finance.yahoo.com/}
+\bibitem{screener} Screener.in, Nazara Technologies consolidated profit and loss, balance sheet, cash flow and quarterly results, accessed 8 December 2026. \url{https://www.screener.in/company/NAZARA/consolidated/}
+\bibitem{wiki} Wikipedia, ``Nazara Technologies'' (2019 acquisitions and 2021 listing, with its cited press sources), accessed 8 December 2026. \url{https://en.wikipedia.org/wiki/Nazara_Technologies}
+\bibitem{bspb} Business Standard, report: Nazara Tech buys 48\% stake in Paper Boat Apps for Rs 300 cr, September 2024. \url{https://www.business-standard.com/markets/capital-market-news/nazara-tech-buys-48-stake-in-paper-boat-apps-for-rs-300-cr-124090900405_1.html}
+\bibitem{bsabs} Business Standard, report: Nazara Technologies acquires 19.35\% stake in Absolute Sports (Sportskeeda), September 2024; amount as reported by Wikipedia. \url{https://www.business-standard.com/markets/capital-market-news/nazara-technologies-acquires-19-35-stake-in-absolute-sports-sportskeeda-124091801246_1.html}
+\bibitem{bspoker} Business Standard, report: Nazara to acquire PokerBaazi parent Moonshine Technology for Rs 982 cr, September 2024. \url{https://www.business-standard.com/companies/news/nazara-to-acquire-pokerbaazi-parent-moonshine-technology-for-rs-982-cr-124091300696_1.html}
+\bibitem{bscurve} Business Standard, report: Nazara acquires Curve Games for Rs 247 cr, May 2025. \url{https://www.business-standard.com/companies/news/nazara-acquires-curve-games-for-rs-247-cr-continues-manda-spree-125052001678_1.html}
+\end{thebibliography}
+
+\vspace{4pt}
+{\color{grey}\scriptsize\textbf{Disclosures.} This is independent research by the author, prepared for educational purposes. It is not investment advice or a recommendation to buy or sell any security. The author holds no position in the companies discussed. Figures are as reported by the companies or as compiled by the sources cited; ratios, multiples, returns and averages are the author's calculations.}
+\end{document}

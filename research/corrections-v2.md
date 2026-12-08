@@ -8,6 +8,6 @@ I revised this paper as a descriptive case study of four acquisition programmes.
 - I separated Nazara's EBITDA-style margin from US operating margins and qualified the interpretation of goodwill impairment and cash-flow ratios.
 - I removed causal claims about acquisition success, payment method and market foresight.
 
-The [revised manuscript](revised-paper.tex) contains the full reasoning and references. The [audit script](../analysis/reproduce-audit.py) checks 108 stored pre/post fields against the supplied financial CSV; it checks calculation consistency, not certification of every input against its filing. The [verified calculations](../analysis/verified-calculations.json) include timing sensitivities.
+The [revised paper](revised-paper.pdf) ([LaTeX source](revised-paper.tex)) contains the full reasoning and references. The [audit script](../analysis/reproduce-audit.py) checks 108 stored pre/post fields against the supplied financial CSV; it checks calculation consistency, not certification of every input against its filing. The [verified calculations](../analysis/verified-calculations.json) include timing sensitivities.
 
-The original PDF is retained as a historical version. The revised manuscript is the current text.
+The [first version](gaming-ma-financial-performance.pdf) is kept for reference. The revised paper is the current text.

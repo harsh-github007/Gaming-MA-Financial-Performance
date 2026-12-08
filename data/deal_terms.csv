@@ -1,0 +1,6 @@
+deal,acquirer,target,announced,closed,headline_value_usd_m,value_basis,consideration,target_revenue_usd_m,target_revenue_year,booked_price_usd_m,intangibles_usd_m,goodwill_usd_m,source_terms,source_accounting,source_target_revenue
+ttwo_zynga,Take-Two,Zynga,2022-01-10,2022-05-23,12700,enterprise value,cash and stock,2800.5,2021,9521.8,5532.0,5994.4,0001193125-22-005771,0001628280-23-019851,0001564590-22-007217
+ea_codemasters,Electronic Arts,Codemasters,2020-12-14,2021-02-18,1200,implied enterprise value,cash,,,1227,293,984,0000712515-20-000092,0000712515-21-000064,
+ea_glu,Electronic Arts,Glu Mobile,2021-02-08,2021-04-29,2100,enterprise value,cash,540.5,2020,2002,526,1506,0001193125-21-032346,0000712515-22-000011,0001558370-21-002009
+ea_playdemic,Electronic Arts,Playdemic,2021-06-23,2021-09-20,1400,cash price,cash,,,1401,438,1031,0001193125-21-196861,0000712515-22-000011,
+u_ironsource,Unity,ironSource,2022-07-13,2022-11-07,4400,equity value at announcement,stock,553.5,2021,2915.6,1270.0,1543.1,0001193125-22-192279,0001810806-23-000016,0001104659-22-039720

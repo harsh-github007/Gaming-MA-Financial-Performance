@@ -88,3 +88,48 @@ test('all five three-year contrasts reproduce the stored pre-post table within C
     }
   }
 });
+
+test('annual and issuer omissions reconcile to statements for every selectable window', () => {
+  const panel = {deals:read('deals'), ratios:read('ratios')};
+  const statements = read('financials');
+  const ratios = {
+    operating_margin: r => r.operating_income / r.revenue,
+    operating_margin_ex_impairment: r => (r.operating_income + Number(r.goodwill_impairment)) / r.revenue,
+    net_margin: r => r.net_income / r.revenue,
+    roa: r => r.net_income / r.total_assets,
+    ocf_to_assets: r => r.operating_cash_flow / r.total_assets,
+  };
+  for (const [metric, ratio] of Object.entries(ratios)) {
+    for (const radius of [1, 2, 3]) for (const event of [false, true]) {
+      const summary = paired(panel, metric, radius, event);
+      const changes = [];
+      for (const {ticker, event_year} of panel.deals) {
+        const row = summary.rows.find(r => r.ticker === ticker);
+        const years = statements.filter(r => r.ticker === ticker &&
+          Math.abs(r.fiscal_year - event_year) <= radius && (event || r.fiscal_year !== event_year));
+        const deletions = new Map();
+        let change = 0;
+        for (const sign of [-1, 1]) {
+          const side = years.filter(r => (r.fiscal_year < event_year ? -1 : 1) === sign);
+          const avg = 100 * side.reduce((sum, r) => sum + ratio(r), 0) / side.length;
+          near(sign < 0 ? row.pre : row.post, avg);
+          change += sign * avg;
+          // Removing x shifts its period mean by (mean - x) / (n - 1).
+          if (side.length > 1) for (const r of side) {
+            deletions.set(r.fiscal_year, sign * (avg - 100 * ratio(r)) / (side.length - 1));
+          }
+        }
+        near(row.change, change);
+        changes.push(change);
+        for (const omission of row.omissions) {
+          near(omission.change, change + deletions.get(omission.year));
+          deletions.delete(omission.year);
+        }
+        assert.equal(deletions.size, 0);
+      }
+      const sum = changes.reduce((a, b) => a + b, 0);
+      near(summary.mean, sum / changes.length);
+      for (const row of summary.rows) near(row.without, (sum - row.change) / (changes.length - 1));
+    }
+  }
+});

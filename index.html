@@ -2,33 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bought growth, paid in margins | Gaming M&amp;A deal review | Harsh Raj</title>
+<title>Bought growth, paid in margins | Gaming M&amp;A deal review</title>
 <meta name="description" content="Independent review of four gaming acquisitions (Take-Two/Zynga, EA, Unity/ironSource, Nazara): what was paid, what the filings show, and where each deal stands. Every figure cited.">
 <meta property="og:type" content="website"><meta property="og:title" content="Bought growth, paid in margins: a review of four gaming acquisitions"><meta property="og:description" content="What was paid, what the SEC filings show, and where each deal stands. Every figure cited."><meta property="og:url" content="https://harsh-github007.github.io/Gaming-MA-Financial-Performance/"><meta property="og:image" content="https://harsh-github007.github.io/Gaming-MA-Financial-Performance/assets/og.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B2545"><link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230B2545'/><rect x='7' y='17' width='4' height='8' fill='white'/><rect x='14' y='12' width='4' height='13' fill='white'/><rect x='21' y='7' width='4' height='18' fill='%23E07A1F'/></svg>">
+<link rel="stylesheet" href="assets/study.css">
 </head>
 <body>
 <a class="skip" href="#explore">Skip to the data</a>
-<div class="band"><div class="wrap band-in"><span><b>DEAL REVIEW</b><i>|</i>Interactive Entertainment M&amp;A</span><span>Updated 8 December 2026</span></div></div>
+<div class="band"><div class="wrap band-in"><span><b>DEAL REVIEW</b><i>|</i>Interactive Entertainment M&amp;A</span><span>December 2026</span></div></div>
 <header class="wrap masthead">
- <a class="brand" href="#top">Harsh Raj <span>Independent research</span></a>
- <nav aria-label="Sections"><a href="#summary">Summary</a><a href="#deals">Deals</a><a href="#explore">Explorer</a><a href="#balance-sheet">Goodwill</a><a href="#methods">Method</a></nav>
+ <a class="brand" href="#top">Gaming M&amp;A <span>Financial performance</span></a>
+ <nav aria-label="Sections"><a href="#sensitivity">Sensitivity</a><a href="#deals">Deals</a><a href="#explore">Explorer</a><a href="#balance-sheet">Goodwill</a><a href="#methods">Method</a></nav>
 </header>
 
 <main id="top">
 <section class="wrap cover" id="summary" aria-labelledby="title">
  <p class="kicker">Video games &middot; Mergers &amp; acquisitions &middot; Post-deal review</p>
  <h1 id="title">Bought growth, paid in margins</h1>
- <p class="deck">Four gaming acquisitions, four to seven years on: what was promised, what was paid, what the filings show, and where each deal stands in December 2026.</p>
- <div class="cover-grid">
+ <p class="deck">Compare profitability and cash flow around four acquisition programmes. Change the fiscal years or remove a buyer to test how stable the results are.</p>
+ <section id="sensitivity" class="study" aria-labelledby="question">
+   <div class="lineup"><h2 id="question">How much does one buyer change the result?</h2>
+   <button class="download" type="button" disabled id="sampleExport">Export CSV ↓</button></div>
+   <div class="filters" id="pairedInputs">
+    <label>Measure<select id="pairedMetric">
+     <option value="operating_margin">Operating margin</option>
+     <option value="operating_margin_ex_impairment">Margin before goodwill charges</option>
+     <option value="net_margin">Net margin</option><option value="roa">Return on assets</option>
+     <option value="ocf_to_assets">Operating cash flow / assets</option>
+    </select></label>
+    <label>Years on each side<select id="radius"><option>1</option><option>2</option><option selected>3</option></select></label>
+    <label>Transition year<select id="includeEvent"><option value="no">Exclude</option><option value="yes">Add to later period</option></select></label>
+    <label>Omit a buyer<select id="omit"><option value="">None</option><option value="TTWO">Take-Two</option><option value="EA">Electronic Arts</option><option value="U">Unity</option><option value="NAZARA">Nazara</option></select></label>
+   </div>
+   <div id="pairedBody" aria-live="polite">Loading annual statements…</div>
+  </section>
+  <div class="cover-grid">
   <div>
    <h2 class="rule">Key takeaways</h2>
    <ul class="takeaways">
-    <li><b>Every acquirer got bigger.</b> Average revenue in the three years after each deal was higher than in the three years before at all four companies, by 8.6% to 42.1% a year.</li>
+    <li><b>Every acquirer got bigger.</b> Average revenue in the three years after each deal was higher than in the three years before at all four companies, with annualised ratios of 8.6% to 42.1% between window midpoints.</li>
     <li><b>Three of four got less profitable.</b> Three-year average operating margin fell at Take-Two (15.3% to &minus;48.9%), EA (21.6% to 19.5%) and Nazara (23.1% to 10.6%). Unity's loss margin narrowed slightly, from &minus;37.1% to &minus;35.2%.</li>
-    <li><b>Most of each price was goodwill.</b> Between 53% and 80% of every booked purchase price was recorded as goodwill, the part not tied to any identified asset.</li>
-    <li><b>The biggest deal was largely written off.</b> Take-Two paid an enterprise value of US$12.7bn for Zynga and wrote down US$5.9bn of goodwill in FY2024&ndash;25.</li>
+    <li><b>Goodwill exceeded half of booked consideration in the five US deals.</b> Between 53% and 80% of the initial prices in the US filings was recorded as goodwill, the part not tied to any identified asset.</li>
+    <li><b>Goodwill charges weighed on reported margins.</b> Take-Two announced US$12.7bn of enterprise value for Zynga. It later recorded US$5.9bn of company-wide goodwill charges in FY2024–25. The charges cannot all be attributed to Zynga.</li>
     <li><b>Promises were missed.</b> Unity guided to a US$1bn Adjusted EBITDA run rate by end-2024. It reported US$390m for 2024 and US$409m for 2025.</li>
     <li><b>Shareholders trailed the market.</b> From the day before announcement to 27 November 2026, Take-Two shares returned 39.9% and Unity's 26.5%, against 56.0% and 91.1% for the S&amp;P 500.</li>
    </ul>
@@ -39,7 +56,7 @@
     <div><dt>Take-Two / Zynga</dt><dd>US$12.7bn EV &middot; closed May 2022</dd><dd><span class="verdict red">Written down</span></dd></div>
     <div><dt>EA / Codemasters, Glu, Playdemic</dt><dd>US$4.6bn booked &middot; closed Feb&ndash;Sep 2021</dd><dd><span class="verdict amber">Held up, then sold</span></dd></div>
     <div><dt>Unity / ironSource</dt><dd>~US$4.4bn &middot; closed Nov 2022</dd><dd><span class="verdict amber">Promise missed</span></dd></div>
-    <div><dt>Nazara / Sportskeeda, Kiddopia</dt><dd>&#8377;127.5 crore &middot; 2019</dd><dd><span class="verdict amber">Scale over margin</span></dd></div>
+    <div><dt>Nazara / Sportskeeda, Kiddopia</dt><dd>&#8377;127.353 crore &middot; FY2020</dd><dd><span class="verdict amber">Scale over margin</span></dd></div>
    </dl>
    <a class="btn primary" href="research/deal-review/deal-review.pdf">Download the full report (PDF, 14 pages)</a>
    <a class="btn" href="research/revised-paper.pdf">Read the research paper (PDF)</a>
@@ -91,6 +108,7 @@
   <p class="src">Source: merger announcements; purchase-price allocations in each acquirer's first 10-K after closing; later 10-K filings. EA and Unity net of cash acquired. Unity's booked price is lower than announced because it paid in shares, which fell 37.7% before closing. Full citations in the <a href="research/deal-review/deal-review.pdf">report</a>; values in <a href="https://github.com/harsh-github007/Gaming-MA-Financial-Performance/blob/main/data/deal_terms.csv">data/deal_terms.csv</a>.</p>
  </figure>
 
+ <p class="src">The initial Codemasters goodwill figure was revised down by US$29m. In India, Nazara acquired control of Absolute Sports in September 2019 and Paper Boat Apps in January 2020. Cash, equity and contingent payments totalled ₹127.353 crore. See <a href="https://www.nomuranow.com/portal/site/nnextranet/resources/assets/files/nazoff.pdf#page=365">prospectus note 39</a> and the <a href="https://github.com/harsh-github007/Gaming-MA-Financial-Performance/blob/main/research/source-audit.md">transaction notes</a>.</p>
  <figure class="exhibit">
   <figcaption><b>Exhibit 4:</b> Share price since the day before announcement against the S&amp;P 500 (indexed to 100)</figcaption>
   <img src="research/deal-review/exhibits/share-prices.png" alt="Take-Two and Unity share prices against the S&amp;P 500 since each deal's announcement. To 27 November 2026, Take-Two returned 39.9% against 56.0% for the index, and Unity 26.5% against 91.1%." width="1584" height="594" loading="lazy">
@@ -162,7 +180,7 @@
 </div>
 </main>
 
-<footer class="foot"><div class="wrap foot-in"><span><b>Harsh Raj</b> &middot; Independent research</span><span>Company data through FY2026 where available. For information only; not investment advice.</span><a href="https://github.com/harsh-github007/Gaming-MA-Financial-Performance/tree/main/data">Inspect the data</a></div></footer>
+<footer class="foot"><div class="wrap foot-in"><span><b>Gaming M&amp;A</b> &middot; Independent research</span><span>Company data through FY2026 where available. For information only; not investment advice.</span><a href="https://github.com/harsh-github007/Gaming-MA-Financial-Performance/tree/main/data">Inspect the data</a></div></footer>
 <noscript><p class="wrap">Enable JavaScript to use the interactive exhibits, or <a href="https://github.com/harsh-github007/Gaming-MA-Financial-Performance/tree/main/data">view the CSV files on GitHub</a>.</p></noscript>
 <script src="assets/vendor/chart.umd.js"></script><script type="module" src="assets/app.js"></script>
 </body></html>

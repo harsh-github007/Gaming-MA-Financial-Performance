@@ -1,15 +1,10 @@
-\documentclass[11pt]{article}
-\usepackage[margin=0.8in]{geometry}
-\usepackage[authoryear,round]{natbib}
-\usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-\newcommand{\botrule}{\bottomrule}
-
+\documentclass[pdflatex,sn-basic]{sn-jnl}
 \usepackage{graphicx}
 \usepackage{manyfoot}
 \usepackage{textcomp}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{xcolor}
 \usepackage{xurl}
 \graphicspath{{figures/}}
 \newcommand{\USD}{US\$}
@@ -21,27 +16,9 @@
 
 \title{Financial Performance Around Gaming-Industry Acquisitions: Four Descriptive Case Studies}
 
-\author{Harsh Raj\\Department of Finance and Risk Engineering\\New York University Tandon School of Engineering}
-\date{Revised version, December 2026}
-
+\abstract{This study describes financial performance around acquisition programmes at Take-Two Interactive, Electronic Arts (EA), Unity Software and Nazara Technologies. Three-year averages of annual accounting ratios are compared across designated pre- and post-acquisition windows. All four companies have higher average revenue in the later window. Operating margins decline at Take-Two and EA, while Unity's operating losses narrow; Nazara's separately defined margin before depreciation also declines. Take-Two's reported post-window operating margin is $-48.9\%$, compared with $-13.3\%$ when recorded goodwill impairments are added back. The original EA baseline contains part of the Codemasters acquisition period: replacing it with FY2018--20 changes the operating-margin decline from 2.1 to 5.2 percentage points. These associations do not identify acquisition effects, organic growth, realised synergies or shareholder value creation. Differences in accounting definitions, acquisition timing, asset remeasurement and other corporate activity limit comparisons. The results support distinguishing revenue expansion from profitability and cash generation, while motivating a controlled study with industry benchmarks.}
+\keywords{mergers and acquisitions, operating performance, goodwill, case studies}
 \maketitle
-\begin{abstract}
-This study describes financial performance around acquisition programmes at Take-Two Interactive, Electronic Arts (EA), Unity Software and Nazara Technologies. Three-year averages of annual accounting ratios are compared across designated pre- and post-acquisition windows. All four companies have higher average revenue in the later window. Operating margins decline at Take-Two and EA, while Unity's operating losses narrow; Nazara's separately defined margin before depreciation also declines. Take-Two's reported post-window operating margin is $-48.9\%$, compared with $-13.3\%$ when recorded goodwill impairments are added back. The original EA baseline contains part of the Codemasters acquisition period: replacing it with FY2018--20 changes the operating-margin decline from 2.1 to 5.2 percentage points. These associations do not identify acquisition effects, organic growth, realised synergies or shareholder value creation. Differences in accounting definitions, acquisition timing, asset remeasurement and other corporate activity limit comparisons. The results support distinguishing revenue expansion from profitability and cash generation, while motivating a controlled study with industry benchmarks.
-\end{abstract}
-\begin{center}
-\fbox{\begin{minipage}{0.92\textwidth}
-\textbf{In plain terms.}
-\begin{itemize}
-\item \textbf{The question:} did these four gaming companies make more or less money, relative to their size, after their big acquisitions?
-\item \textbf{The method:} average each buyer's own reported figures over the three years before and the three years after its deal, skipping the year the deal closed.
-\item \textbf{The answer:} all four got bigger, but three of the four earned less on each dollar of sales. Take-Two's \USD 12.7 billion Zynga deal was followed by \USD 5.9 billion of goodwill write-downs, an admission that much of the price was not recovered.
-\item \textbf{The limit:} with four companies and no comparison group, this shows what happened around each deal, not what the deal alone caused.
-\end{itemize}
-\end{minipage}}
-\end{center}
-
-\noindent\textbf{Keywords:} Mergers and acquisitions; video games; operating performance; goodwill; descriptive case study.\\
-\textbf{JEL:} G34, L82, M41, L25.
 
 \section{Introduction}\label{sec:intro}
 
@@ -65,25 +42,29 @@ Few of these studies cover the video-game industry, whose assets are largely int
 
 \subsection{Cases}
 
-Table~\ref{tab:deals} lists the four cases. They were chosen because each acquirer has publicly available historical financial statements and material exposure to the gaming ecosystem for which the deal was material, and for which at least three fiscal years of reported figures are available before and after completion. EA completed Codemasters on 18 February 2021, Glu Mobile in April 2021 and Playdemic on 20 September 2021. The June Playdemic date was its agreement date, not completion \citep{eacodemasters,eaplaydemic}. The three transactions are treated as an acquisition programme spanning FY2021 and FY2022, not a single fiscal-year event. Nazara was not listed during the 2019 acquisition period; its historical figures are used retrospectively. Unity is a game-engine and monetisation platform rather than a conventional publisher, and Sportskeeda is sports media, so these cases cover a heterogeneous gaming ecosystem. Nazara Technologies bought controlling stakes in Sportskeeda and Paper Boat Apps (Kiddopia) in 2019 and has continued acquiring since, most recently PokerBaazi's parent Moonshine Technology (\INR 9.82 billion for 47.7\%, 2024) and Curve Games (\INR 2.47 billion, 2025) \citep{bs2024nazara,bs2025nazara}.
+Table~\ref{tab:deals} lists the four cases. They were chosen because each acquirer has publicly available historical financial statements and material exposure to the gaming ecosystem for which the deal was material, and for which at least three fiscal years of reported figures are available before and after completion. EA completed Codemasters on 18 February 2021, Glu Mobile in April 2021 and Playdemic on 20 September 2021. The June Playdemic date was its agreement date, not completion \citep{eacodemasters,eaplaydemic}. The three transactions are treated as an acquisition programme spanning FY2021 and FY2022, not a single fiscal-year event. Nazara was not listed during the 2019 acquisition period; its historical figures are used retrospectively. Unity is a game-engine and monetisation platform rather than a conventional publisher, and Sportskeeda is sports media, so these cases cover a heterogeneous gaming ecosystem. Nazara Technologies bought controlling stakes in Sportskeeda and Paper Boat Apps (Kiddopia) in fiscal 2020 and has continued acquiring since, most recently PokerBaazi's parent Moonshine Technology (\INR 9.82 billion for 47.7\%, 2024) and Curve Games (\INR 2.47 billion, 2025) \citep{bs2024nazara,bs2025nazara}.
 
 \begin{table}[h]
 \centering
 \caption{The four acquisitions}\label{tab:deals}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{2.2cm}p{2.5cm}rp{3.8cm}l@{}}
+\begin{tabular}{@{}p{1.85cm}p{2.35cm}p{1.6cm}p{3.2cm}p{1.7cm}@{}}
 \toprule
 Acquirer & Target & Value & Payment & Completed \\
 \midrule
 Take-Two Interactive & Zynga & \USD 12.7 bn & \USD 3.50 cash plus 0.0406 Take-Two shares per Zynga share & May 2022 \\
-Electronic Arts & Codemasters, Glu Mobile, Playdemic & \USD 5.0 bn & Cash (\USD 1.2, 2.4 and 1.4 bn) & Feb--Sep 2021 \\
+Electronic Arts & Codemasters, Glu Mobile, Playdemic & \USD 4.63 bn & Total initial booked consideration, net of acquired cash & Feb--Sep 2021 \\
 Unity Software & ironSource & \USD 4.4 bn & All stock, 0.1089 Unity shares per ironSource share & Nov 2022 \\
-Nazara Technologies & Sportskeeda (67\%), Paper Boat Apps (51\%) & \INR 1.28 bn & Cash (\INR 0.44 and 0.84 bn) & 2019 \\
+Nazara Technologies & Sportskeeda, Paper Boat Apps & \INR 1.274 bn & Cash, equity and contingent consideration & FY2020 \\
 \botrule
 \end{tabular}
-\par\vspace{4pt}{\footnotesize Sources: \citet{bwzynga}, \citet{eacodemasters}, \citet{eaplaydemic}, \citet{eaglu}, \citet{tc2022unity}, \citet{wikinazara}.}
+\par\vspace{4pt}{\footnotesize Sources: \citet{bwzynga}, \citet{eacodemasters}, \citet{eaplaydemic}, \citet{eaglu}, \citet{tc2022unity}, \citet{naznote}.}
 \end{table}
+
+The values in Table~\ref{tab:deals} have different bases. Take-Two quotes enterprise value and Unity quotes equity value at announcement. The first annual filings record purchase prices of \USD 9,521.8 million and \USD 2,915.6 million respectively. EA's figure sums the three initial recorded prices. Later purchase accounting reduced preliminary Codemasters goodwill by \USD 29 million. Differences between headline and booked amounts cannot identify synergies or overpayment.
+
+Note 39 of the Nazara prospectus \citep{naznote} reports 62.16\% voting equity in Absolute Sports on 16 September 2019 and 50.91\% in Paper Boat Apps on 18 January 2020. In millions of rupees, the two consideration amounts total $438.43+835.10=1,273.53$. Initial cash accounts for 395.10, issued equity for 643.43 and contingent consideration for 235.00. The Paper Boat allocation was provisional.
 
 \subsection{Data}
 
@@ -124,7 +105,7 @@ Table~\ref{tab:results} reports the before-and-after averages. Later-window aver
 \centering
 \caption{Financial performance in the three fiscal years before and after each deal}\label{tab:results}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{1.6pt}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
  & \multicolumn{2}{c}{Take-Two} & \multicolumn{2}{c}{Electronic Arts} & \multicolumn{2}{c}{Unity} & \multicolumn{2}{c}{Nazara} \\
@@ -132,7 +113,7 @@ Table~\ref{tab:results} reports the before-and-after averages. Later-window aver
 \midrule
 Annualised revenue ratio & \multicolumn{2}{c}{+15.3\%} & \multicolumn{2}{c}{+8.6\%} & \multicolumn{2}{c}{+24.6\%} & \multicolumn{2}{c}{+42.1\%} \\
 Operating margin$^{a}$ & 15.3\% & $-48.9$\% & 21.6\% & 19.5\% & $-37.1$\% & $-35.2$\% & 23.1\% & 10.6\% \\
-\quad excluding goodwill impairment & 15.3\% & $-13.3$\% & 21.6\% & 19.5\% & $-37.1$\% & $-35.2$\% & 23.1\% & 10.6\% \\
+Excluding impairment & 15.3\% & $-13.3$\% & 21.6\% & 19.5\% & $-37.1$\% & $-35.2$\% & 23.1\% & 10.6\% \\
 Net margin & 14.2\% & $-51.3$\% & 30.1\% & 14.2\% & $-38.2$\% & $-32.0$\% & 12.3\% & 5.6\% \\
 Return on assets & 8.1\% & $-27.5$\% & 15.0\% & 8.2\% & $-14.3$\% & $-9.0$\% & 8.2\% & 2.9\% \\
 Return on equity & 14.9\% & $-94.7$\% & 23.5\% & 15.2\% & $-25.8$\% & $-19.7$\% & 9.8\% & 4.2\% \\
@@ -182,6 +163,11 @@ EA's original FY2019--21 baseline includes Codemasters from February 2021. Using
 
 Take-Two's later-window OCF/A average includes FY2026's recovery. A separate, overlapping FY2023--25 diagnostic includes the completion year and yields OCF/A of $-0.2\%$ and an impairment-adjusted operating margin of $-20.0\%$, compared with 2.0\% and $-13.3\%$ in FY2024--26. This is not the same event-year-exclusion design. It shows that the size of the deterioration is sensitive to the observation period, although its direction persists.
 
+\subsection{Influence of the comparison window}
+Let $d_i$ be the difference between the mean annual ratios after and before the designated transition for case $i$. For four equally weighted cases, deletion of one buyer gives $\bar d_{-i}=(4\bar d-d_i)/3$. With the original three-year windows the mean operating margin change is $-19.25$ percentage points. Removing one buyer at a time gives a range from $-26.29$ to $-4.27$ points. Removing Take-Two accounts for the latter endpoint. The direction is stable in this exercise, but its magnitude depends strongly on the largest write-down. The inclusion of a pre-depreciation numerator for Nazara limits the economic interpretation of a pooled level.
+
+The interactive analysis also changes each window from one to three years, optionally includes the transition year in the later period and removes each eligible year in turn. These are deterministic sensitivity ranges. They supply neither sampling intervals nor a counterfactual trajectory.
+
 \section{Discussion}\label{sec:discussion}
 
 The cases document revenue expansion alongside mixed profitability and cash generation. They do not establish that acquisitions caused the observed changes. Reported performance also reflects product releases, working capital, financing, restructuring, accounting allocations and other acquisitions. Without a counterfactual, deterioration after a deal may coexist with performance that would have been worse without it, while improvement may occur despite an unsuccessful acquisition.
@@ -212,10 +198,10 @@ In the data, all four companies have higher average revenue in the designated la
 \item \textbf{Ethics approval and consent to participate:} Not applicable; the study uses only published company data.
 \item \textbf{Data availability:} All financial data and deal details used in this study are available at \url{https://github.com/harsh-github007/Gaming-MA-Financial-Performance}.
 \item \textbf{Code availability:} The analysis script, figures and an independent arithmetic audit are available in the same repository, and the results can be explored at \url{https://harsh-github007.github.io/Gaming-MA-Financial-Performance/}.
-\item \textbf{Author contributions:} Harsh Raj designed the study, collected the data, carried out the analysis and wrote the paper.
 \end{itemize}
 
 \begin{thebibliography}{99}
+\bibitem[Nazara(2021)]{naznote} Nazara Technologies. Prospectus, restated financial information, Note 39(1), pp. 317--319. \url{https://www.nomuranow.com/portal/site/nnextranet/resources/assets/files/nazoff.pdf#page=365}
 \bibitem[Healy et al.(1992)]{healy1992} Healy, P. M., Palepu, K. G. and Ruback, R. S. (1992). Does corporate performance improve after mergers? \emph{Journal of Financial Economics}, 31(2), 135--175.
 \bibitem[Andrade et al.(2001)]{andrade2001} Andrade, G., Mitchell, M. and Stafford, E. (2001). New evidence and perspectives on mergers. \emph{Journal of Economic Perspectives}, 15(2), 103--120.
 \bibitem[Take-Two(2023)]{ttwo10k23} Take-Two Interactive. Form 10-K for fiscal year 2023 (Note 20, Acquisitions; revenue by platform), accession 0001628280-23-019851. \url{https://www.sec.gov/Archives/edgar/data/946581/000162828023019851/}

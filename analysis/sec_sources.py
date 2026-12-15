@@ -80,7 +80,9 @@ def main():
         t = r["ticker"]
         if t not in CIK:
             continue
-        f = cache.setdefault(t, facts(CIK[t]))
+        if t not in cache:
+            cache[t] = facts(CIK[t])
+        f = cache[t]
         for field in TAGS:
             u = lookup(f, field, r["period_end"], float(r[field]) if r[field] != "" else None)
             if not u:
